@@ -6,16 +6,16 @@ Use these examples alongside your Canvas lessons. Check Canvas for assignments, 
 
 ## Get the course examples
 
-The course repository is [nasreenarif/course-prepare](https://github.com/nasreenarif/course-prepare). I maintain one folder per module so you can find the code that matches your current Canvas lesson.
+The course repository is [odu-cs418-webprogramming/course-examples](https://github.com/odu-cs418-webprogramming/course-examples). I maintain one folder per module so you can find the code that matches your current Canvas lesson.
 
 From the directory where you keep your coursework, run:
 
 ```powershell
-git clone https://github.com/nasreenarif/course-prepare.git
-cd course-prepare
+git clone https://github.com/odu-cs418-webprogramming/course-examples.git
+cd course-examples
 ```
 
-Open this folder in VS Code and choose the module README below. Clone the repository once; you do not need a separate repository for each module. To receive later updates in an unchanged reference copy, run `git pull --ff-only` from `course-prepare`. Keep your experiments and assessed project in a separate repository. See [the GitHub guide](docs/GITHUB_SHARING.md) for the ZIP alternative and update instructions.
+Open this folder in VS Code and choose the module README below. Clone the repository once; you do not need a separate repository for each module. To receive later updates in an unchanged reference copy, run `git pull --ff-only` from `course-examples`. Keep your experiments and assessed project in a separate repository. See [the GitHub guide](docs/GITHUB_SHARING.md) for the ZIP alternative and update instructions.
 
 ## Choose an example
 
@@ -31,7 +31,7 @@ Open this folder in VS Code and choose the module README below. Clone the reposi
 | [8](module-08/README.md) | Verified Task App | Test strategy, linting, debugging, release evidence | No for memory demo and automated checks |
 
 ```text
-course-prepare/
+course-examples/
 ├── README.md
 ├── .gitignore
 ├── .nvmrc

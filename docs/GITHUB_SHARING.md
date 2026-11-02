@@ -4,24 +4,26 @@ Use this repository to study the module examples, and keep your own application 
 
 ## Get the course examples
 
-I maintain the examples in [nasreenarif/course-prepare](https://github.com/nasreenarif/course-prepare). Each Canvas lesson links directly to its module folder: `module-01` through `module-08`. The README displayed in that folder provides the setup and practice instructions for that module.
+I maintain the examples in [odu-cs418-webprogramming/course-examples](https://github.com/odu-cs418-webprogramming/course-examples). Each Canvas lesson links directly to its module folder: `module-01` through `module-08`. The README displayed in that folder provides the setup and practice instructions for that module.
+
+If the repository is private, sign in to GitHub with an account that has been granted access. A permission-related 404 does not mean that the module folder is missing. The repository and module URLs stay the same when public access is enabled.
 
 1. Install Git, then open a terminal in the directory where you keep your coursework.
 2. Clone the full repository once:
 
    ```powershell
-   git clone https://github.com/nasreenarif/course-prepare.git
-   cd course-prepare
+   git clone https://github.com/odu-cs418-webprogramming/course-examples.git
+   cd course-examples
    ```
 
-3. Open `course-prepare` in VS Code using **File → Open Folder**.
+3. Open `course-examples` in VS Code using **File → Open Folder**.
 4. Read the README for your current module, such as `module-04/README.md`. Run its commands in the working directory it specifies. There is no top-level `npm install` or `npm start`.
 
 Keep all module folders and `docs/` together so documentation links and shared learning references work. The repository root contains `README.md`, `.gitignore`, `.nvmrc`, `docs/`, and `module-01/` through `module-08/`; do not create another Git repository inside each module. Module 1 contains Git and architecture practice; runnable application examples begin with Module 2.
 
-If you use GitHub Desktop, choose **File → Clone repository → URL**, enter `https://github.com/nasreenarif/course-prepare`, and select your local coursework directory.
+If you use GitHub Desktop, choose **File → Clone repository → URL**, enter `https://github.com/odu-cs418-webprogramming/course-examples`, and select your local coursework directory.
 
-If Git is unavailable, open the repository root on GitHub, choose **Code → Download ZIP**, and extract it before opening files. GitHub normally names that extracted folder `course-prepare-main`. It contains the same module directories, but it has no Git history and cannot receive updates with `git pull`; download a fresh copy to get later changes. The course does not require separate companion ZIP downloads for each module.
+If Git is unavailable, open the repository root on GitHub, choose **Code → Download ZIP**, and extract it before opening files. GitHub normally names that extracted folder `course-examples-main`. It contains the same module directories, but it has no Git history and cannot receive updates with `git pull`; download a fresh copy to get later changes. The course does not require separate companion ZIP downloads for each module.
 
 ## Receive course updates
 
