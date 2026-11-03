@@ -2,17 +2,14 @@ import { AuthPanel } from './AuthPanel.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { api, initializeSession } from './api.js';
-import { TaskForm } from './TaskForm.jsx';
+import { TaskComposer } from './TaskComposer.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 import './style.css';
-import { AIPlanner } from './AIPlanner.jsx';
 import { Captcha } from './Captcha.jsx';
 import { DeleteDialog } from './DeleteDialog.jsx';
 
 function App() {
   const [aiMode,setAiMode]=useState('off');
-  const [suggestion,setSuggestion]=useState(null);
-  const draftNumber=useRef(0);
   const [captcha, setCaptcha] = useState({ enabled: false, siteKey: '' });
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaReset, setCaptchaReset] = useState(0);
@@ -100,8 +97,8 @@ function App() {
     </> : <>
       <p>Signed in as {user.email}</p><button disabled={busy} onClick={logout}>Sign out</button>{' '}
       <button disabled={busy} onClick={() => setVersion(value => value + 1)}>Refresh list</button>
-      <TaskForm onCreate={createTask} disabled={busy} draft={suggestion} />
-      <AIPlanner disabled={busy} mode={aiMode} onSessionFailure={handleFailure} onDraft={title=>setSuggestion({title,number:++draftNumber.current})} />
+      <TaskComposer key={user.id} onCreate={createTask} disabled={busy}
+        mode={aiMode} onSessionFailure={handleFailure} />
       <h2 ref={listHeading} tabIndex={-1}>Your most recent tasks</h2><p>Up to 100 tasks are loaded. Refreshing clears unsaved form input.</p>
       {tasks.length === 0 ? <p>No tasks yet. Add your first task above.</p> : <ul className="task-list">{tasks.map(task => <li className="task-card" key={task.id}>
         <span>{task.title} — {task.completed ? 'complete' : 'incomplete'}</span>{' '}
