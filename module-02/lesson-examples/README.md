@@ -25,6 +25,10 @@ Lessons 2.20–2.22 include their own `BrowserRouter`. The template’s `main.js
 
 The short fragments earlier in each Canvas lesson explain syntax and may require surrounding variables, imports, or components. Only the complete examples in these numbered folders are intended as replacements for practice files. Images mentioned in fragments are placeholders unless an asset is supplied.
 
+## Week 2 practice checkpoint
+
+Copy [weekly-checkpoint/App.jsx](weekly-checkpoint/App.jsx) to your practice app's `src/App.jsx`. It combines a controlled event-title filter, list keys, and a URL-based detail page. Keep the template's `src/main.jsx` because this example sets up its own router. Follow the [Week 2 checks](../../docs/WEEKLY_CHECKPOINTS.md#week-2--filter-an-event-list-and-open-a-detail-route) for the expected results.
+
 ## Connect the lesson to your project
 
 Predict the result, run the complete example, try its failure or boundary case, then explain the state/data path. Study the corresponding files in `react-events` to see how the concept fits into a larger app. Implement one understood change in your own project and keep the existing application contracts intact.
