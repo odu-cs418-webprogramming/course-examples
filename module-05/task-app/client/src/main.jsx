@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { api, initializeSession } from './api.js';
 import { TaskForm } from './TaskForm.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
+import { VerificationPanel } from './VerificationPanel.jsx';
 import './style.css';
 
 function App() {
@@ -91,4 +92,21 @@ function App() {
     </>}
   </main>;
 }
-createRoot(document.getElementById('root')).render(<ErrorBoundary><App /></ErrorBoundary>);
+
+const readVerificationLink = () => window.location.hash.match(/^#verify-email=(.*)$/)?.[1] ?? null;
+
+function TaskApp() {
+  const [verificationToken, setVerificationToken] = useState(readVerificationLink);
+  useEffect(() => {
+    const openLink = () => setVerificationToken(readVerificationLink());
+    window.addEventListener('hashchange', openLink);
+    return () => window.removeEventListener('hashchange', openLink);
+  }, []);
+
+  if (verificationToken !== null) {
+    return <VerificationPanel key={verificationToken} token={verificationToken} onReturn={() => setVerificationToken(null)} />;
+  }
+  return <App />;
+}
+
+createRoot(document.getElementById('root')).render(<ErrorBoundary><TaskApp /></ErrorBoundary>);

@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { hashPassword, verifyPassword } from './passwords.js';
-import { AuthError, makeIdentity, OTP_MINUTES, RESEND_SECONDS } from './identity.js';
+import { AuthError, makeIdentity, OTP_MINUTES, RESEND_SECONDS, verificationPage } from './identity.js';
 
 const publicUser = user => ({ id: String(user._id), email: user.email });
 const save = req => new Promise((resolve, reject) => req.session.save(error => error ? reject(error) : resolve()));
@@ -40,15 +40,18 @@ export function installAuth(app, { User, secret, dummyHash, mailer, appOrigin,
     if (captcha?.enabled) await verifyCaptcha(req.body.captchaToken);
     const user = await User.create({ email, passwordHash: await hashPassword(password), emailVerifiedAt: null });
     await identity.sendVerification(user);
-    res.status(201).json({ user: publicUser(user), message: 'Open the verification link in your email, then sign in.' });
+    res.status(201).json({ user: publicUser(user), message: 'Open the verification link in your email and choose Verify email before signing in.' });
   });
-  app.get('/api/auth/verify-email', async (req, res) => {
-    const verified = await identity.verifyEmail(req.query.token);
-    // Verification alone never creates an authenticated session.
+  app.get('/api/auth/verify-email', (req, res) => {
+    // Issued links still open the confirmation screen. Opening a link never consumes it.
     res.set('Referrer-Policy', 'no-referrer');
-    const destination = new URL('/', appOrigin);
-    destination.searchParams.set('verification', verified ? 'success' : 'invalid');
-    res.redirect(303, destination.href);
+    res.redirect(303, verificationPage(appOrigin, req.query.token).href);
+  });
+  app.post('/api/auth/verify-email', async (req, res) => {
+    // Verification alone never creates an authenticated session.
+    const verified = await identity.verifyEmail(req.body?.token);
+    if (!verified) throw new AuthError(400, 'This verification link is invalid, expired, or already used. Try signing in or request a new link.', 'VERIFICATION_LINK_INVALID');
+    res.json({ verified: true });
   });
   app.post('/api/auth/resend-verification', async (req, res) => {
     const user = await passwordAccount(req.body);

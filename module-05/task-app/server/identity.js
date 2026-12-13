@@ -11,6 +11,13 @@ export const OTP_MINUTES = 5;
 export const RESEND_SECONDS = 60;
 export const MAX_OTP_ATTEMPTS = 5;
 const hashToken = token => createHash('sha256').update(token).digest('hex');
+export const isVerificationToken = token => typeof token === 'string' && /^[a-f0-9]{64}$/.test(token);
+
+export function verificationPage(appOrigin, token) {
+  const url = new URL('/', appOrigin);
+  url.hash = `verify-email=${isVerificationToken(token) ? token : ''}`;
+  return url;
+}
 
 // MongoDB stores digests, expiry times, and attempt counts, never the email's secrets.
 export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }) {
@@ -36,14 +43,13 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
         $set: { verificationTokenHash: digest, verificationExpiresAt: new Date(now() + LINK_MINUTES * 60000), verificationSentAt: new Date(now()) }
       }, { new: true });
       if (!saved) throw new AuthError(429, 'Wait 60 seconds before requesting another verification link.', 'EMAIL_COOLDOWN');
-      const url = new URL('/api/auth/verify-email', appOrigin);
-      url.searchParams.set('token', token);
+      const url = verificationPage(appOrigin, token);
       await deliver({ to: user.email, subject: 'Verify your CS418 practice account',
-        text: `Click this link to verify your email address:\n${url.href}\n\nThe link expires in ${LINK_MINUTES} minutes and can be used once. It does not sign you in. If you did not register, ignore this email.`
+        text: `Open this link, then choose Verify email in the Task App:\n${url.href}\n\nThe link expires in ${LINK_MINUTES} minutes and can be used once. It does not sign you in. If you did not register, ignore this email.`
       }, () => User.updateOne({ _id: user._id, verificationTokenHash: digest }, { $unset: { verificationTokenHash: '', verificationExpiresAt: '' } }));
     },
     async verifyEmail(token) {
-      if (typeof token !== 'string' || !/^[a-f0-9]{64}$/.test(token)) return false;
+      if (!isVerificationToken(token)) return false;
       // The conditional update consumes the link once, even with concurrent clicks.
       const user = await User.findOneAndUpdate({ verificationTokenHash: hashToken(token),
         verificationExpiresAt: { $gt: new Date(now()) }, emailVerifiedAt: null

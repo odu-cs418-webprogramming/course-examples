@@ -11,15 +11,6 @@ export function AuthPanel({ onSignedIn, captchaEnabled = false, captchaToken = '
   const [time, setTime] = useState(Date.now());
   const form = useRef(null), otpInput = useRef(null), locked = useRef(false);
   useEffect(() => {
-    const url = new URL(window.location.href);
-    const result = url.searchParams.get('verification');
-    if (result) {
-      setMessage(result === 'success' ? 'Email verified. Enter your email and password to receive a login code.' : 'This verification link is invalid, expired, or already used. Try signing in, or request a new link.');
-      url.searchParams.delete('verification');
-      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
-    }
-  }, []);
-  useEffect(() => {
     if (!pending) return;
     otpInput.current?.focus();
     const timer = setInterval(() => setTime(Date.now()), 1000);

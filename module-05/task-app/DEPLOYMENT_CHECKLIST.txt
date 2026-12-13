@@ -24,7 +24,7 @@ CONFIGURATION
 PUBLIC HTTPS SMOKE TEST
 [ ] Home page and built assets load; unknown /api path returns JSON 404.
 [ ] A real verification link and login code reach a controlled inbox from the public app.
-[ ] The verification link uses the public origin and verifies the account.
+[ ] The verification link opens the public app. Selecting Verify email confirms the account.
 [ ] An unverified account cannot complete sign-in. After verification, password login
     leaves the session pending until the emailed code is accepted.
 [ ] After refresh /me still returns the signed-in account. After logout /me returns 401.

@@ -6,6 +6,7 @@ const user = value => object(value) && typeof value.id === 'string' && typeof va
 export function validSuccess(path, method, data) {
   if (!object(data)) return false;
   if (path === '/auth/csrf') return typeof data.csrfToken === 'string' && data.csrfToken.length > 0;
+  if (path === '/auth/verify-email') return data.verified === true;
   if (path === '/auth/verify-otp') return user(data.user) && typeof data.csrfToken === 'string' && data.csrfToken.length > 0;
   if (['/auth/login', '/auth/resend-otp'].includes(path)) return data.otpRequired === true && typeof data.csrfToken === 'string'
     && Number.isFinite(data.expiresInSeconds) && Number.isFinite(data.resendAfterSeconds);

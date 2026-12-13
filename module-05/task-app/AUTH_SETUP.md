@@ -2,7 +2,7 @@
 
 Read the [step-by-step authentication guide](../../docs/AUTHENTICATION.md) before starting the normal MongoDB app. In Mailgun, open your sandbox and verify two test inboxes you control. Use those exact addresses when registering in the Task App.
 
-The flow is **register → click the emailed link → enter email and password → enter the emailed sign-in code → access tasks**.
+Register, open the emailed link, and select **Verify email**. After the app confirms verification, select **Return to Task App**. Sign in with your email, password, and emailed code to access your tasks.
 
 In this module's `server/.env`, keep your database and session settings and add or update:
 

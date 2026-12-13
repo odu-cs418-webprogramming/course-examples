@@ -15,11 +15,16 @@ export function mailFor(app, email, subject) {
   assert.ok(message, 'Expected a captured fixture email; no message was sent externally.');
   return message;
 }
+export function verificationToken(url) {
+  return new URLSearchParams(url.hash.slice(1)).get('verify-email');
+}
 export async function verifyAccount(app, email) {
   const message = mailFor(app, email, 'Verify');
   const url = new URL(message.text.match(/https?:\/\/\S+/)[0]);
-  const response = await request(app).get(url.pathname + url.search).expect(303);
-  assert.equal(new URL(response.headers.location).searchParams.get('verification'), 'success');
+  const agent = request.agent(app);
+  const { csrfToken } = (await agent.get('/api/auth/csrf').expect(200)).body;
+  await agent.post('/api/auth/verify-email').set('X-CSRF-Token', csrfToken)
+    .send({ token: verificationToken(url) }).expect(200, { verified: true });
 }
 export async function finishLogin(app, agent, pending, email) {
   assert.equal(pending.body.otpRequired, true);

@@ -3,7 +3,7 @@
 Use this guide with the Task App in Modules 4–8. The app sends email through the Mailgun HTTPS API locally and on Render Free. Use the sandbox domain to send verification links and sign-in codes to test inboxes you control.
 
 1. **Register:** create an account and receive an email containing a verification link.
-2. **Verify the address:** click the link. The server marks the address as verified and returns you to the sign-in page.
+2. **Verify the address** by opening the link. In Module 5, select **Verify email** on the confirmation screen, then select **Return to Task App**.
 3. **Sign in:** enter your email and password. The server emails a six-digit one-time password (OTP).
 4. **Complete sign-in:** enter that OTP in the same browser. Only then can you see or change private tasks.
 
@@ -70,7 +70,7 @@ Module 4's start script loads `.env`. Modules 5–8 use the dev script to load `
 
 Choose **Need an account?**, enter a verified Mailgun recipient address and a practice passphrase of 15–128 characters, then select **Register and send verification link**. In Modules 6–8, also complete CAPTCHA when it is enabled.
 
-Open the new email and click its link on the same computer running the local servers. The browser returns to the app and reports that the email is verified. You are still signed out. A `localhost` link opened on your phone points to your phone, not your development computer.
+Open the new email and click its link on the computer running the local servers. In Module 5, select **Verify email** in the app and look for **Email verified**. Then select **Return to Task App**. You are still signed out. A `localhost` link always points to the device where you open it.
 
 The link expires after **30 minutes** and can be used once. To get another link, use the sign-in form: enter the account's email and password, then select **Resend verification link**. Wait at least **60 seconds** between requests. A new link replaces the previous one.
 
@@ -111,7 +111,7 @@ Run `npm test --prefix server` from `task-app`. The tests capture messages in me
 Then verify the real app manually:
 
 1. Register a fresh practice account using a verified Mailgun recipient. Check that the message reaches the inbox and try signing in before clicking the verification link.
-2. Click the link and confirm verification. Click it again and confirm it is no longer accepted as a new verification.
+2. Open the link and confirm verification. In Module 5, use the **Verify email** button. Repeat the verification attempt using the same link and check that the app reports it has already been used.
 3. Enter the correct password; confirm that tasks remain unavailable before the OTP.
 4. Try an incorrect OTP, then the correct code. Confirm that private tasks appear only after completion.
 5. Sign out and confirm that private requests are denied. Test a second account in a separate browser profile to check task ownership.

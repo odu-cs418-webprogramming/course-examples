@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 import { hashPassword } from './passwords.js';
 import { models } from './model-doubles.js';
-import { createApp, mailFor, verifyAccount, finishLogin } from './auth-fixtures.js';
+import { createApp, mailFor, verificationToken, verifyAccount, finishLogin } from './auth-fixtures.js';
 import { emailSettings, makeMailer } from './email.js';
 
 const credentials = { email: 'learner@example.test', password: 'A fictional practice passphrase 42!' };
@@ -35,35 +35,52 @@ test('registration stores a link digest and keeps unverified accounts out', asyn
   const { app, agent, csrf, data } = await registered();
   const url = link(mailFor(app, credentials.email, 'Verify'));
   assert.equal(url.origin, 'http://localhost:5173');
-  assert.match(url.searchParams.get('token'), /^[a-f0-9]{64}$/);
+  assert.equal(url.pathname, '/');
+  assert.equal(url.search, '');
+  assert.match(verificationToken(url), /^[a-f0-9]{64}$/);
   const user = await data.User.findOne({ email: credentials.email });
   assert.equal(user.emailVerifiedAt, null);
-  assert.notEqual(user.verificationTokenHash, url.searchParams.get('token'));
+  assert.notEqual(user.verificationTokenHash, verificationToken(url));
   await post(agent, 'login', csrf, credentials).expect(403);
   await agent.get('/api/tasks').expect(401);
   assert.equal(data.mailer.messages.length, 1);
 });
 
-test('verification link is single-use, verifies email, and never logs the user in', async () => {
-  const { app, agent, data } = await registered();
+test('confirming email is single-use and never logs the user in', async () => {
+  const { app, agent, csrf, data } = await registered();
   const url = link(mailFor(app, credentials.email, 'Verify'));
-  await verifyAccount(app, credentials.email);
-  const replay = await agent.get(url.pathname + url.search).expect(303);
-  assert.equal(new URL(replay.headers.location).searchParams.get('verification'), 'invalid');
+  const token = verificationToken(url);
+  await agent.post('/api/auth/verify-email').send({ token }).expect(403);
+  await post(agent, 'verify-email', csrf, { token }).expect(200, { verified: true });
+  const replay = await post(agent, 'verify-email', csrf, { token }).expect(400);
+  assert.equal(replay.body.code, 'VERIFICATION_LINK_INVALID');
   const user = await data.User.findOne({ email: credentials.email });
   assert.ok(user.emailVerifiedAt);
   assert.equal(user.verificationTokenHash, undefined);
-  assert.equal(replay.headers['referrer-policy'], 'no-referrer');
   await agent.get('/api/auth/me').expect(401);
 });
 
+test('opening an older verification link shows the confirmation screen without consuming the token', async () => {
+  const { app, agent, csrf, data } = await registered();
+  const url = link(mailFor(app, credentials.email, 'Verify'));
+  const token = verificationToken(url);
+  const olderLink = `/api/auth/verify-email?token=${token}`;
+  for (const method of ['head', 'get']) {
+    const response = await agent[method](olderLink).expect(303);
+    assert.equal(response.headers.location, url.href);
+    assert.equal(response.headers['referrer-policy'], 'no-referrer');
+  }
+  assert.equal((await data.User.findOne({ email: credentials.email })).emailVerifiedAt, null);
+  await post(agent, 'verify-email', csrf, { token }).expect(200);
+});
+
 test('expired and malformed verification links do not verify an account', async () => {
-  const { app, agent, data, advance } = await registered();
+  const { app, agent, csrf, data, advance } = await registered();
   const url = link(mailFor(app, credentials.email, 'Verify'));
   advance(30 * 60000);
-  for (const path of [url.pathname + url.search, '/api/auth/verify-email?token=bad']) {
-    const response = await agent.get(path).expect(303);
-    assert.equal(new URL(response.headers.location).searchParams.get('verification'), 'invalid');
+  for (const token of [verificationToken(url), 'bad']) {
+    const response = await post(agent, 'verify-email', csrf, { token }).expect(400);
+    assert.equal(response.body.code, 'VERIFICATION_LINK_INVALID');
   }
   assert.equal((await data.User.findOne({ email: credentials.email })).emailVerifiedAt, null);
 });
@@ -75,8 +92,8 @@ test('verification resend requires the password, enforces cooldown, and replaces
   await post(agent, 'resend-verification', csrf, credentials).expect(429);
   advance(60000);
   await post(agent, 'resend-verification', csrf, credentials).expect(200);
-  const replaced = await agent.get(first.pathname + first.search).expect(303);
-  assert.equal(new URL(replaced.headers.location).searchParams.get('verification'), 'invalid');
+  const replaced = await post(agent, 'verify-email', csrf, { token: verificationToken(first) }).expect(400);
+  assert.equal(replaced.body.code, 'VERIFICATION_LINK_INVALID');
   await verifyAccount(app, credentials.email);
 });
 

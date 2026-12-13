@@ -39,7 +39,7 @@ cd client
 npm run dev
 ```
 
-Open `http://localhost:5173`. Register with an email inbox you can open and a practice passphrase of 15–128 characters. Click the verification link, then enter your email/password and the emailed OTP to sign in. Registration does not sign you in automatically. Add, toggle, and delete a task; reload to verify persistence. Sign in as another account in a separate browser profile and verify it cannot access the first account's tasks.
+Open `http://localhost:5173`. Register with an email inbox you can open and a practice passphrase of 15–128 characters. Open the verification link and select **Verify email**. Once the app says **Email verified**, select **Return to Task App** and sign in with your email, password, and emailed code. Add, toggle, and delete a task. Reload to check that your changes were saved. Sign in as another account in a separate browser profile and verify it cannot access the first account's tasks.
 
 The Vite proxy forwards relative `/api` calls to Express on port 3000. Run only one module's servers at a time and use `localhost` consistently.
 
@@ -81,7 +81,7 @@ Use one Render **Web Service** for the React client and Express API. Express ser
    | Start Command | `npm start --prefix server` |
 
 4. Set `NODE_VERSION=24`, `NODE_ENV=production`, `SERVE_CLIENT=true`, `MONGODB_URI`, `SESSION_SECRET`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` on the service. Set `APP_ORIGIN` to your exact Render HTTPS origin without a path. Use `/api/health` as the health check path. Render supplies `PORT`. With Render's direct HTTPS ingress, use the course's single-proxy setting `TRUST_PROXY_HOPS=1` and confirm the hosted app sets a secure session cookie after sign-in. Follow [Render's Express proxy guidance](https://render.com/articles/how-to-implement-authentication-and-authorization). Apply the CAPTCHA and AI settings required by your module.
-5. Open the public app. Render Free may take about a minute to wake after inactivity. Register with one verified sandbox inbox and open the verification link. Sign in with your password and the emailed code, refresh, then save and read back a task. Repeat with the second inbox in a separate browser profile. Record what you observed using the [deployment checklist](task-app/DEPLOYMENT_CHECKLIST.txt). Review [Render Free limits](https://render.com/docs/free) before your demonstration.
+5. Open the public app. Render Free may take about a minute to wake after inactivity. Register with one verified sandbox inbox, open the verification link, and select **Verify email**. Return to the Task App and sign in with your password and the emailed code. Refresh, then save and read back a task. Repeat with the second inbox in a separate browser profile. Record what you observed using the [deployment checklist](task-app/DEPLOYMENT_CHECKLIST.txt). Review [Render Free limits](https://render.com/docs/free) before your demonstration.
 
 Open the verified inboxes to confirm actual delivery from the hosted app. A Mailgun acceptance response means it queued the message.
 
