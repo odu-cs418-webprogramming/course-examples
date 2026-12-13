@@ -15,6 +15,8 @@ MAILGUN_REGION=us
 
 Replace the example domain and key and use the sandbox's region. Keep the key in the server environment. For a hosted app, use its public HTTPS origin in `APP_ORIGIN` and follow the [Render Free and Atlas walkthrough](../../module-05/README.md#deploy-on-render-free-with-atlas).
 
+Open the [live Module 5 Task App](https://cs418-module5-task-app.onrender.com/) to see the public sign-in screen. Use your own deployment and verified sandbox inboxes for email delivery checks.
+
 From this `task-app` folder, run `npm ci --prefix server --include=dev` after updating the examples. Restart the server after editing environment settings. Follow [the module README](../README.md) for the database, frontend, and run commands.
 
 Links expire after 30 minutes. Sign-in codes expire after five minutes and allow five attempts. Wait 60 seconds before requesting a new challenge. Automated tests capture messages in memory. Open the actual test inboxes to verify Mailgun delivery.

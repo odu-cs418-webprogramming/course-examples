@@ -1,5 +1,8 @@
 MODULE 6 DEPLOYMENT REVIEW -- fill in actual results
 Use the course-approved hosting arrangement and your own practice data.
+
+Open the hosted Module 5 reference at https://cs418-module5-task-app.onrender.com/
+Run the checks below against your own deployment.
 [ ] APP_ORIGIN is the public HTTPS origin with no path; verification links return there.
 [ ] The Mailgun domain, region, and sending key are set on the server.
     Both sandbox inboxes are verified and receive real messages from the public app.

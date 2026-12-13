@@ -58,6 +58,8 @@ Restore SERVE_CLIENT=false and APP_ORIGIN=http://localhost:5173 for the two-serv
 This local HTTP rehearsal is not a production HTTPS verification.
 
 HOSTING CONFIGURATION
+
+Open the hosted Module 5 reference at https://cs418-module5-task-app.onrender.com/
 Set APP_ORIGIN to your Render HTTPS origin. Configure MAILGUN_DOMAIN,
 MAILGUN_API_KEY and MAILGUN_REGION on the server. Check real delivery to the
 verified sandbox inboxes from the hosted app. See AUTH_SETUP.md.

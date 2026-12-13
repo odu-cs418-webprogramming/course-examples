@@ -2,6 +2,8 @@
 
 Use this guide with the Task App in Modules 4–8. The app sends email through the Mailgun HTTPS API locally and on Render Free. Use the sandbox domain to send verification links and sign-in codes to test inboxes you control.
 
+Open the [live Module 5 Task App](https://cs418-module5-task-app.onrender.com/) to see the public sign-in screen. Run registration and delivery checks on your own deployment using verified sandbox inboxes.
+
 1. **Register:** create an account and receive an email containing a verification link.
 2. **Verify the address** by opening the link. In Module 5, select **Verify email** on the confirmation screen, then select **Return to Task App**.
 3. **Sign in:** enter your email and password. The server emails a six-digit one-time password (OTP).

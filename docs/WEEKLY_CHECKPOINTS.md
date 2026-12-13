@@ -36,6 +36,8 @@ Record which action moved the account forward and what private data became avail
 
 ## Week 5 · Validate one form and verify the hosted app
 
+Open the [live Module 5 Task App](https://cs418-module5-task-app.onrender.com/) to see the public sign-in screen. Record evidence from your own hosted revision.
+
 Run the [Module 5 Task App](../module-05/README.md). Submit a valid title and confirm that it appears in the list. Enter only spaces in the title and submit. Expect a useful title error and no new task. If a write ends with a timeout, first refresh the list to see whether the server saved it.
 
 Use the [deployment checklist](../module-05/task-app/DEPLOYMENT_CHECKLIST.txt) to check the Render Free service, Atlas database, and Mailgun sandbox settings. Rehearse locally, then use the public HTTPS URL. Confirm that verification mail and login codes arrive, sign-in survives refresh, and a task still appears after reloading. Record the revision, URL, and results you actually observed.

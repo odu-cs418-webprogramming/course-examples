@@ -69,6 +69,8 @@ Build the client, stop Vite, set `SERVE_CLIENT=true` and `APP_ORIGIN=http://loca
 
 ## Deploy on Render Free with Atlas
 
+Open the [live Module 5 Task App](https://cs418-module5-task-app.onrender.com/) to see the public sign-in screen. Use your own Render service and verified Mailgun sandbox inboxes for registration and email delivery checks.
+
 Use one Render **Web Service** for the React client and Express API. Express serves the built client, so both use your service's HTTPS URL. Use an Atlas **Free** cluster for MongoDB and the same [Mailgun sandbox settings](task-app/AUTH_SETUP.md) and verified recipients you used locally.
 
 1. In [MongoDB Atlas](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/), create a Free cluster and a database user. Add the [outbound IP ranges for your Render service](https://render.com/docs/outbound-ip-addresses) to the Atlas [IP access list](https://www.mongodb.com/docs/atlas/security/ip-access-list/). Keep the Atlas connection string in server settings.

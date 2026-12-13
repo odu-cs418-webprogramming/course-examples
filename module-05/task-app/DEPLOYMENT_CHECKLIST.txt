@@ -1,5 +1,8 @@
 MODULE 5 DEPLOYMENT CHECKLIST
 
+Open the hosted Module 5 reference at https://cs418-module5-task-app.onrender.com/
+Run the checks below against your own deployment.
+
 BEFORE HOSTING
 [ ] Confirm the course-approved account, service, plan, and repository access.
 [ ] Use one Render Free Node web service with MongoDB Atlas Free.

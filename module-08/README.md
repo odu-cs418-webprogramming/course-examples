@@ -15,6 +15,8 @@ First complete [Mailgun verification and sign-in setup](task-app/AUTH_SETUP.md).
 
 For a public class deployment, follow the [Render Free and Atlas walkthrough](../module-05/README.md#deploy-on-render-free-with-atlas). Set the service root to `module-08/task-app` when deploying the examples repository, and use this module’s deployment checklist for its service settings.
 
+Open the [live Module 5 Task App](https://cs418-module5-task-app.onrender.com/) to see the public sign-in screen. Use your own deployment URL when collecting release evidence.
+
 From the repository root:
 
 ```powershell

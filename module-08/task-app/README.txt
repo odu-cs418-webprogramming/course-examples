@@ -105,6 +105,8 @@ Rebuild after source changes. Restore SERVE_CLIENT=false and APP_ORIGIN=http://l
 The demo serves the built client automatically when dist exists.
 
 HOSTING (service root contains server/, client/, shared/)
+
+Open the hosted Module 5 reference at https://cs418-module5-task-app.onrender.com/
 Set APP_ORIGIN to your Render HTTPS origin. Configure MAILGUN_DOMAIN,
 MAILGUN_API_KEY and MAILGUN_REGION on the server. Check real delivery to the
 verified sandbox inboxes from the hosted app. See AUTH_SETUP.md.
