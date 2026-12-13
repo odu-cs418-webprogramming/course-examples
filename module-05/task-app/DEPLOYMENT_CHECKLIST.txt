@@ -1,11 +1,12 @@
 MODULE 5 DEPLOYMENT CHECKLIST
 
 BEFORE HOSTING
-[ ] APP_ORIGIN is the public HTTPS origin with no path; verification links return there.
-[ ] GMAIL_USER and GMAIL_APP_PASSWORD are protected server settings; host SMTP delivery works.
-[ ] Registration link verifies email without signing in; password login returns pending state.
-[ ] Correct emailed OTP completes login; wrong, expired, reused, and replaced codes are rejected.
-[ ] Confirm the course-approved account, service, plan, and repository visibility.
+[ ] Confirm the course-approved account, service, plan, and repository access.
+[ ] Check the mail route before selecting the hosting plan. The example uses Gmail SMTP on port 465.
+    Render Free web services block SMTP ports 25, 465, and 587. See Lesson 5.13.
+[ ] Confirm the plan supports the example's Gmail SMTP connection, or use the course-approved
+    HTTPS mail adapter and sender setup if provided. Ask the instructor if access is unavailable.
+[ ] Set APP_ORIGIN to the public HTTPS origin without a path. Keep mail credentials on the server.
 [ ] Review source changes; no .env, secrets, tokens, or real user records committed.
 [ ] Run server tests, client tests, and frontend build with the selected runtime.
 [ ] Complete the built-client rehearsal with real practice MongoDB.
@@ -23,7 +24,11 @@ CONFIGURATION
 
 PUBLIC HTTPS SMOKE TEST
 [ ] Home page and built assets load; unknown /api path returns JSON 404.
-[ ] Registration, login, /me restoration, and logout work with secure cookies.
+[ ] A real verification link and login code reach a controlled inbox from the public app.
+[ ] The verification link uses the public origin and verifies the account.
+[ ] An unverified account cannot complete sign-in. After verification, password login
+    leaves the session pending until the emailed code is accepted.
+[ ] After refresh /me still returns the signed-in account. After logout /me returns 401.
 [ ] A task survives reload; valid updates and deletes behave correctly.
 [ ] Invalid fields give useful messages and do not change data.
 [ ] Independent account B cannot read, modify, or delete account A's task.
