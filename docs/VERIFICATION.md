@@ -32,7 +32,7 @@ Server tests use controlled database/provider doubles where configured. A mock d
 
 For database-backed modules, create a record, restart the server, and confirm that the record persists. For protected routes, use two separate accounts and check that one cannot access the other's data. Test the applicable error paths, session behavior, and keyboard interactions. Use each module's README and checklists for the complete flow.
 
-Gmail verification links and emailed OTP login are implemented in Modules 4–8. Their real delivery, MongoDB persistence, public hosting, and full accessibility/security behavior still need evidence from your environment. Authenticator/passkey enrollment is a separate extension; email-based two-step login does not establish independent-factor or phishing-resistant MFA. Mark a check as **not tested** when you have not run it, and explain what is needed to complete it. A passing local build alone does not establish production readiness.
+Mailgun verification links and emailed OTP login are implemented in Modules 4–8. Their real delivery, MongoDB persistence, public hosting, and full accessibility/security behavior still need evidence from your environment. Authenticator/passkey enrollment is a separate extension; email-based two-step login does not establish independent-factor or phishing-resistant MFA. Mark a check as **not tested** when you have not run it, and explain what is needed to complete it. A passing local build alone does not establish production readiness.
 
 ## Record your results
 
@@ -46,4 +46,4 @@ The Module 4 `identity-demo.mjs` runs the local verification-token and pending-f
 
 ## Email authentication checks
 
-Modules 4–8 now include `server/auth.test.js`. These tests use captured email and controlled data to verify registration links, pending login, OTP expiry/attempt limits/replay, and protected routes. They do not send Gmail messages. Complete the real Gmail/MongoDB checklist in [authentication setup](AUTHENTICATION.md) separately. Old password-only sessions must sign in again; existing accounts must verify their address.
+Modules 4–8 now include `server/auth.test.js`. These tests use captured email and controlled data to verify registration links, pending login, OTP expiry/attempt limits/replay, and protected routes. Complete the real Mailgun and MongoDB checks in [authentication setup](AUTHENTICATION.md) separately. Old password-only sessions must sign in again; existing accounts must verify their address.

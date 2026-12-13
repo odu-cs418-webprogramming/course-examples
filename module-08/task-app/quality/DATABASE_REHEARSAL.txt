@@ -2,7 +2,7 @@ REAL DATABASE REHEARSAL -- procedure, not prefilled results
 Prerequisites: normal server configured for your explicitly chosen disposable MongoDB
 database, generated session secret, and fictional data. Do not use demo.js for this.
 1. Record the revision and the database's safe alias; never copy the credential URI.
-2. Start the normal server and Vite as documented. Register practice users A and B with controlled inboxes, click each verification link, then complete password-plus-OTP login. Configure Gmail first using AUTH_SETUP.md.
+2. Start the normal server and Vite as documented. Register practice users A and B with controlled inboxes, click each verification link, then complete password-plus-OTP login. Verify the two Mailgun sandbox recipients first using AUTH_SETUP.md.
 3. As A, create one uniquely named task. Record its returned id and title.
 4. As B, verify A's task is absent; attempt read/update through the actual API using
    B's session and current CSRF token. Expect denial and no private task contents.

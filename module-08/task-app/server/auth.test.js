@@ -80,13 +80,13 @@ test('verification resend requires the password, enforces cooldown, and replaces
   await verifyAccount(app, credentials.email);
 });
 
-test('a Gmail failure leaves no valid token and can recover with resend', async () => {
+test('a mail delivery failure leaves no valid token and can recover with resend', async () => {
   const { app, agent, csrf, data, advance } = await setup();
   const deliver = data.mailer.sendMail.bind(data.mailer);
-  data.mailer.sendMail = async () => { throw new Error('private SMTP credentials and diagnostics'); };
+  data.mailer.sendMail = async () => { throw new Error('private provider credentials and diagnostics'); };
   const failed = await post(agent, 'register', csrf, credentials).expect(503);
   assert.equal(failed.body.code, 'MAIL_UNAVAILABLE');
-  assert.doesNotMatch(JSON.stringify(failed.body), /private SMTP/);
+  assert.doesNotMatch(JSON.stringify(failed.body), /private provider/);
   const user = await data.User.findOne({ email: credentials.email });
   assert.equal(user.emailVerifiedAt, null);
   assert.equal(user.verificationTokenHash, undefined);
@@ -204,27 +204,68 @@ test('logout cancels a pending login and malformed OTP inputs never authenticate
   await post(agent, 'verify-otp', fresh, { code: otp(mailFor(app, credentials.email, 'sign-in')) }).expect(401);
 });
 
-test('Gmail configuration uses an App Password and a fixed browser origin', () => {
-  const valid = { GMAIL_USER: 'sender@gmail.com', GMAIL_APP_PASSWORD: 'abcd efgh ijkl mnop', APP_ORIGIN: 'http://localhost:5173' };
-  assert.equal(emailSettings(valid).pass, 'abcdefghijklmnop');
-  for (const changes of [{ GMAIL_APP_PASSWORD: '' }, { APP_ORIGIN: 'javascript:bad' }, { APP_ORIGIN: 'http://remote.example' },
-    { APP_ORIGIN: 'https://example.test/path' }, { APP_ORIGIN: 'https://user:password@example.test' }, { NODE_ENV: 'production' }]) {
+test('Mailgun settings use a fixed API region and a validated browser origin', () => {
+  const valid = {
+    MAILGUN_DOMAIN: ' SANDBOX123.mailgun.org ',
+    MAILGUN_API_KEY: 'fixture-sending-key',
+    APP_ORIGIN: 'http://localhost:5173'
+  };
+  assert.deepEqual(emailSettings(valid), {
+    domain: 'sandbox123.mailgun.org',
+    apiKey: 'fixture-sending-key',
+    region: 'us',
+    appOrigin: 'http://localhost:5173'
+  });
+  for (const changes of [
+    { MAILGUN_API_KEY: '' },
+    { MAILGUN_DOMAIN: 'https://example.test/path' },
+    { MAILGUN_REGION: 'https://example.test' },
+    { MAILGUN_REGION: '__proto__' },
+    { APP_ORIGIN: 'javascript:bad' },
+    { APP_ORIGIN: 'http://remote.example' },
+    { APP_ORIGIN: 'https://example.test/path' },
+    { APP_ORIGIN: 'https://user:password@example.test' },
+    { NODE_ENV: 'production' }
+  ]) {
     assert.throws(() => emailSettings({ ...valid, ...changes }));
   }
-  assert.equal(emailSettings({ ...valid, NODE_ENV: 'production', APP_ORIGIN: 'https://example.test' }).appOrigin, 'https://example.test');
+  const hosted = { ...valid, NODE_ENV: 'production', APP_ORIGIN: 'https://example.test', MAILGUN_REGION: 'eu' };
+  assert.equal(emailSettings(hosted).appOrigin, 'https://example.test');
+  assert.equal(emailSettings(hosted).region, 'eu');
 });
 
-test('Nodemailer transport uses Gmail, keeps the sender fixed, and rejects unaccepted delivery', async () => {
-  let options, message;
-  const mailer = makeMailer({ user: 'sender@gmail.com', pass: 'fixture-password' }, config => {
-    options = config;
-    return { async sendMail(value) { message = value; return { accepted: ['recipient@example.test'], rejected: [] }; } };
+test('Mailgun uses HTTPS, a fixed sender, and plain text without tracking', async () => {
+  const settings = { domain: 'sandbox123.mailgun.org', apiKey: 'fixture-key', region: 'eu' };
+  let call;
+  const mailer = makeMailer(settings, async (url, options) => {
+    call = { url, options };
+    return Response.json({ id: '<fixture@mg.example.test>' });
   });
   await mailer.sendMail({ from: 'forged@example.test', to: 'recipient@example.test', subject: 'Fixture', text: 'Fixture body' });
-  assert.equal(options.service, 'gmail');
-  assert.equal(options.auth.user, 'sender@gmail.com');
-  assert.equal(options.disableFileAccess, true);
-  assert.equal(message.from, 'sender@gmail.com');
-  const rejected = makeMailer({ user: 'sender@gmail.com', pass: 'fixture' }, () => ({ sendMail: async () => ({ accepted: [], rejected: ['recipient@example.test'] }) }));
-  await assert.rejects(rejected.sendMail({ to: 'recipient@example.test', subject: 'Fixture', text: 'Fixture' }));
+  assert.equal(call.url, 'https://api.eu.mailgun.net/v3/sandbox123.mailgun.org/messages');
+  assert.equal(call.options.method, 'POST');
+  assert.equal(call.options.headers.Authorization, 'Basic ' + Buffer.from('api:fixture-key').toString('base64'));
+  assert.equal(call.options.redirect, 'error');
+  assert.ok(call.options.signal instanceof AbortSignal);
+  assert.deepEqual(Object.fromEntries(call.options.body), {
+    from: 'postmaster@sandbox123.mailgun.org',
+    to: 'recipient@example.test',
+    subject: 'Fixture',
+    text: 'Fixture body',
+    'o:tracking': 'no'
+  });
+});
+
+test('Mailgun failures stay generic and missing acceptance IDs fail the send', async () => {
+  const settings = { domain: 'sandbox123.mailgun.org', apiKey: 'fixture-key', region: 'us' };
+  const message = { to: 'recipient@example.test', subject: 'Fixture', text: 'Fixture body' };
+  for (const fetchImpl of [
+    async () => Response.json({ message: 'private provider response' }, { status: 403 }),
+    async () => Response.json({ message: 'unexpected success response' }),
+    async () => { throw new Error('private network error'); }
+  ]) {
+    await assert.rejects(makeMailer(settings, fetchImpl).sendMail(message), {
+      message: 'Mailgun could not accept the message.'
+    });
+  }
 });

@@ -46,7 +46,7 @@ Folders called `client` and `server` play the same roles as `frontend` and `back
 
 Use separate practice databases per checkpoint. No example migrates data, assigns owners to old Module 3 tasks, or copies accounts between databases. The memory demos in Modules 7–8 discard all data on restart.
 
-Modules 4–8 implement verification links and email-based login OTPs with Gmail/Nodemailer. Follow [authentication setup](AUTHENTICATION.md). `module-04/continuity-labs` remains an optional, isolated model of identity decisions. Authenticator/passkey enrollment and recovery are separate extensions; email-based two-step login does not guarantee independent-factor MFA.
+Modules 4–8 implement verification links and email-based login OTPs with the Mailgun HTTPS API. Follow [authentication setup](AUTHENTICATION.md). `module-04/continuity-labs` remains an optional, isolated model of identity decisions. Authenticator/passkey enrollment and recovery are separate extensions; email-based two-step login does not guarantee independent-factor MFA.
 
 ## Short lesson examples and the complete app
 

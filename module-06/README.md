@@ -6,7 +6,9 @@ Use this complete example to trace the module concepts, run the exercises, and a
 
 ## Normal app setup
 
-First complete [Gmail verification and OTP setup](task-app/AUTH_SETUP.md). Add `APP_ORIGIN`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` to this module's server `.env`; keep your existing database/session settings. Reinstall server dependencies from the updated lockfile.
+First complete [Mailgun verification and sign-in setup](task-app/AUTH_SETUP.md). Set `APP_ORIGIN`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` in this module's server `.env`. Keep the database and session settings. Reinstall server dependencies from the updated lockfile.
+
+For a public class deployment, follow the [Render Free and Atlas walkthrough](../module-05/README.md#deploy-on-render-free-with-atlas). Set the service root to `module-06/task-app` when deploying the examples repository, and use this module’s deployment checklist for its service settings.
 
 From the repository root:
 
@@ -71,7 +73,7 @@ The normal app disables CAPTCHA locally and visibly labels that state. Enabling 
 
 ## Boundaries and next steps
 
-Tests use controlled doubles/fixtures; complete the live database and two-account checks above separately. They do not prove public hosting, external providers, or a complete accessibility/security audit. The app includes Gmail verification links and email-based two-step login. Password recovery and authenticator/passkey enrollment are separate extensions. The continuity exercises remain isolated concept models; the integrated workflow is in `task-app/server/auth.js` and `identity.js`.
+Tests use controlled doubles/fixtures; complete the live database and two-account checks above separately. They do not prove public hosting, external providers, or a complete accessibility/security audit. The app includes Mailgun verification links and email-based two-step login. Password recovery and authenticator/passkey enrollment are separate extensions. The continuity exercises remain isolated concept models; the integrated workflow is in `task-app/server/auth.js` and `identity.js`.
 
 Read [task-app/README.txt](task-app/README.txt) for additional setup guidance, manual checks, limitations, and deployment/practice exercises. Use the numbered lessons in Canvas for the corresponding explanations, assignment requirements, and grading criteria.
 

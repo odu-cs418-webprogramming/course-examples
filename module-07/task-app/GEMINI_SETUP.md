@@ -7,8 +7,8 @@ Use this guide to connect your Task App to the Gemini API. Begin with the mock e
 | Mode | Command or setting | What you need | What happens |
 | --- | --- | --- | --- |
 | Memory demo | `npm run demo --prefix server` | Installed server/client dependencies and a client build | Uses fixed mock suggestions. Ignores `.env`. No MongoDB or Gemini call. Data resets on restart. |
-| Normal app with mock AI | `AI_MODE=mock`, then start the server with `npm run dev` | MongoDB/Atlas, a session secret, Gmail authentication settings | Accounts/tasks persist; draft plans are fixed local fixtures. |
-| Normal app with live Gemini | `AI_MODE=live`, then start the server with `npm run dev` | MongoDB/Atlas, session secret, Gmail authentication settings, Gemini key, available model | Sends the entered goal to Gemini and validates the returned draft. |
+| Normal app with mock AI | `AI_MODE=mock`, then start the server with `npm run dev` | MongoDB/Atlas, a session secret, Mailgun authentication settings | Accounts/tasks persist; draft plans are fixed local fixtures. |
+| Normal app with live Gemini | `AI_MODE=live`, then start the server with `npm run dev` | MongoDB/Atlas, session secret, Mailgun authentication settings, Gemini key, available model | Sends the entered goal to Gemini and validates the returned draft. |
 | AI disabled | `AI_MODE=off` | Normal app configuration | Manual tasks still work; generation is unavailable. |
 
 The environment template defaults to mock mode. `npm run check`, `npm run lab:provider`, and `npm run evaluate:mock` use controlled fixtures and do not call Gemini. The optional `gemini:smoke` command below makes **one live request**.
@@ -76,9 +76,9 @@ On success, expect a message beginning `Gemini live check passed`, followed by t
 
 ## 5. Run the full app
 
-Before starting the server, complete [Gmail authentication setup](AUTH_SETUP.md). Set `APP_ORIGIN=http://localhost:5173`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` in `server/.env`. These are required by the normal app in both mock and live planning modes. The separate memory demo is the mode that uses simulated email in its terminal.
+Before starting the server, complete [Mailgun authentication setup](AUTH_SETUP.md). Set `APP_ORIGIN=http://localhost:5173`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` in `server/.env`. These are required by the normal app in both mock and live planning modes. The separate memory demo is the mode that uses simulated email in its terminal.
 
-The normal app also requires Gmail settings from [AUTH_SETUP.md](AUTH_SETUP.md), plus these settings in `server/.env`:
+The normal app also requires Mailgun settings from [AUTH_SETUP.md](AUTH_SETUP.md), plus these settings in `server/.env`:
 
 ```dotenv
 PORT=3000
@@ -111,7 +111,7 @@ npm run dev --prefix client
 
 Use `npm run dev` for the local server so Node loads `server/.env`. The normal `npm start` command expects variables from a hosting environment. Restart the server after changing `.env` and reload your browser to refresh the displayed mode.
 
-For the normal app, also complete [Gmail authentication setup](AUTH_SETUP.md). Open `http://localhost:5173`, register with an inbox you control, click the verification link, and sign in with your password followed by the emailed OTP. The public demo account belongs to the disposable memory demo; it is not automatically created in your MongoDB database. Confirm that the planner says **Live Gemini mode**.
+For the normal app, also complete [Mailgun authentication setup](AUTH_SETUP.md). Open `http://localhost:5173`, register with an inbox you control, click the verification link, and sign in with your password followed by the emailed OTP. The public demo account belongs to the disposable memory demo; it is not automatically created in your MongoDB database. Confirm that the planner says **Live Gemini mode**.
 
 Try this goal: `Plan a small study checklist app with a title field and a completed checkbox.` Generate a draft, read its suggestions, and confirm that your task list has not changed. Select **Use draft 1**, edit the title, and then choose **Add task**. Only that final action saves the task. Gemini does not receive your stored task list or account email; the request contains the entered goal plus the fixed planning instructions and output schema.
 

@@ -30,7 +30,7 @@ With your API client, post `requests/create-task.json` to `http://localhost:3000
 
 ## Week 4 · Observe the session transition
 
-Follow the [Module 4 setup](../module-04/README.md) and [mail setup](../module-04/task-app/AUTH_SETUP.md). Use an inbox you control. In another tab of the same browser profile, open DevTools Network, then visit `http://localhost:5173/api/auth/me`. Refresh that tab after each account action. Expect 401 after registration, after email verification, and while a one-time code is pending. A valid code completes the login. The next check should return 200 and the signed-in account. Refresh the app to check that the session is restored. Sign out and observe 401 again.
+Follow the [Module 4 setup](../module-04/README.md) and [mail setup](../module-04/task-app/AUTH_SETUP.md). Use an inbox that shows Verified in your Mailgun sandbox. In another tab of the same browser profile, open DevTools Network, then visit `http://localhost:5173/api/auth/me`. Refresh that tab after each account action. Expect 401 after registration, after email verification, and while a one-time code is pending. A valid code completes the login. The next check should return 200 and the signed-in account. Refresh the app to check that the session is restored. Sign out and observe 401 again.
 
 Record which action moved the account forward and what private data became available. Keep tokens, credentials, and full email messages out of your notes.
 
@@ -38,7 +38,7 @@ Record which action moved the account forward and what private data became avail
 
 Run the [Module 5 Task App](../module-05/README.md). Submit a valid title and confirm that it appears in the list. Enter only spaces in the title and submit. Expect a useful title error and no new task. If a write ends with a timeout, first refresh the list to see whether the server saved it.
 
-Use the [deployment checklist](../module-05/task-app/DEPLOYMENT_CHECKLIST.txt) to check the course-approved host and mail pairing. Rehearse locally, then use the public HTTPS URL. Confirm that verification mail and login codes arrive, sign-in survives refresh, and a task still appears after reloading. Record the revision, URL, and results you actually observed.
+Use the [deployment checklist](../module-05/task-app/DEPLOYMENT_CHECKLIST.txt) to check the Render Free service, Atlas database, and Mailgun sandbox settings. Rehearse locally, then use the public HTTPS URL. Confirm that verification mail and login codes arrive, sign-in survives refresh, and a task still appears after reloading. Record the revision, URL, and results you actually observed.
 
 ## Week 6 · Check keyboard behavior and CAPTCHA in their own environments
 

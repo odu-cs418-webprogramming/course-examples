@@ -2,7 +2,8 @@ MODULE 4 TASK APP — LOCAL LEARNING COMPANION
 
 EMAIL AUTHENTICATION
 For the normal MongoDB app, read AUTH_SETUP.md and ../../docs/AUTHENTICATION.md.
-Configure APP_ORIGIN, GMAIL_USER and GMAIL_APP_PASSWORD in server/.env.
+Configure APP_ORIGIN, MAILGUN_DOMAIN, MAILGUN_API_KEY, and MAILGUN_REGION
+in server/.env. Register with verified Mailgun sandbox recipients.
 Register -> click the emailed verification link -> password -> emailed OTP.
 Private tasks stay blocked until the OTP is accepted.
 Verification link: 30 minutes; OTP: 5 minutes/5 attempts; resend: 60 seconds.

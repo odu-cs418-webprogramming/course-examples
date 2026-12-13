@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { existsSync } from 'node:fs';
 if(process.env.NODE_ENV==='production')throw new Error('The memory demo cannot run as production.');
 const data=models();
-// Only this fictional loopback demo prints messages; Gmail mode never logs codes.
+// Only this fictional loopback demo prints messages; the normal server keeps codes private.
 data.mailer.sendMail=async message=>console.log(`DEMO EMAIL to ${message.to}\n${message.subject}\n${message.text}`);
 const passwordHash=await hashPassword('Local study passphrase 7!');
 await data.User.create({email:'learner@example.test',passwordHash,emailVerifiedAt:new Date()});

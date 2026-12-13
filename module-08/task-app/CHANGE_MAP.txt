@@ -22,8 +22,8 @@ the current Canvas specification for the final Milestone 3 submission.
 
 RUN AND DEPLOY
 Default database: cs418_module8. Cookie: cs418.m8.sid. No data migration.
-Keep server/, client/, and shared/ together. Use AUTH_SETUP.md for Gmail and
+Keep server/, client/, and shared/ together. Use AUTH_SETUP.md for Mailgun and
 GEMINI_SETUP.md for mock/live planning. Live mode reads GEMINI_API_KEY and
 GEMINI_MODEL from server settings and uses Node fetch without a provider SDK.
 The memory demo and automated provider exercises are local fixtures. Record
-actual Gmail, MongoDB, CAPTCHA, Gemini, and hosted-browser results separately.
+actual Mailgun, MongoDB, CAPTCHA, Gemini, and hosted-browser results separately.

@@ -25,7 +25,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       await mailer.sendMail(message);
     } catch {
       await invalidate();
-      throw new AuthError(503, 'Email could not be sent. Check the Gmail setup, wait 60 seconds, then try again.', 'MAIL_UNAVAILABLE');
+      throw new AuthError(503, 'Email could not be sent. Check the Mailgun setup and recipient verification, wait 60 seconds, then try again.', 'MAIL_UNAVAILABLE');
     }
   }
   return {

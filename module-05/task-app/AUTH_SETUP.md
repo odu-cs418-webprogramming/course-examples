@@ -1,21 +1,20 @@
-# Module 5 — Gmail verification and login OTP
+# Module 5 — Mailgun verification and login OTP
 
-Read the [step-by-step authentication guide](../../docs/AUTHENTICATION.md) before starting the normal MongoDB app.
+Read the [step-by-step authentication guide](../../docs/AUTHENTICATION.md) before starting the normal MongoDB app. In Mailgun, open your sandbox and verify two test inboxes you control. Use those exact addresses when registering in the Task App.
 
-The flow is: **register → click the emailed verification link → enter email/password → enter the emailed OTP → access tasks**.
+The flow is **register → click the emailed link → enter email and password → enter the emailed sign-in code → access tasks**.
 
-In this module's `server/.env`, keep your database/session settings and add:
+In this module's `server/.env`, keep your database and session settings and add or update:
 
 ```dotenv
 APP_ORIGIN=http://localhost:5173
-GMAIL_USER=your-own-sender@gmail.com
-GMAIL_APP_PASSWORD=your-16-character-app-password
+MAILGUN_DOMAIN=sandbox-id.mailgun.org
+MAILGUN_API_KEY=your-domain-sending-key
+MAILGUN_REGION=us
 ```
 
-Replace the placeholders with your own sender configuration. Use a Google App Password, not your normal Gmail password. The full guide explains Google 2-Step Verification, local/hosted URLs, resend behavior, errors, and the distinction between email verification and login OTP.
+Replace the example domain and key and use the sandbox's region. Keep the key in the server environment. For a hosted app, use its public HTTPS origin in `APP_ORIGIN` and follow the [Render Free and Atlas walkthrough](../../module-05/README.md#deploy-on-render-free-with-atlas).
 
-From this `task-app` folder, run `npm ci --prefix server --include=dev` after updating the examples. Restart the server after editing `.env`. Do not overwrite an existing `.env` with the template.
+From this `task-app` folder, run `npm ci --prefix server --include=dev` after updating the examples. Restart the server after editing environment settings. Follow [the module README](../README.md) for the database, frontend, and run commands.
 
-Verification links expire after 30 minutes. Login codes expire after five minutes, permit five attempts, and can be resent after 60 seconds. Tests capture messages locally and never contact Gmail. Use an inbox you control for the normal app; fictional `.test` addresses are for fixtures only.
-
-Follow [the module README](../README.md) for the database, frontend, and run commands. Modules 7–8's separate memory demo prints simulated emails in its terminal; it is not Gmail-delivery evidence.
+Links expire after 30 minutes. Sign-in codes expire after five minutes and allow five attempts. Wait 60 seconds before requesting a new challenge. Automated tests capture messages in memory. Open the actual test inboxes to verify Mailgun delivery.

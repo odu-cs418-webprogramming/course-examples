@@ -2,7 +2,8 @@ MODULE 6 TASK APP
 
 EMAIL AUTHENTICATION
 For the normal MongoDB app, read AUTH_SETUP.md and ../../docs/AUTHENTICATION.md.
-Configure APP_ORIGIN, GMAIL_USER and GMAIL_APP_PASSWORD in server/.env.
+Configure APP_ORIGIN, MAILGUN_DOMAIN, MAILGUN_API_KEY, and MAILGUN_REGION
+in server/.env. Register with verified Mailgun sandbox recipients.
 Register -> click the emailed verification link -> password -> emailed OTP.
 Private tasks stay blocked until the OTP is accepted.
 Verification link: 30 minutes; OTP: 5 minutes/5 attempts; resend: 60 seconds.
@@ -68,8 +69,9 @@ changes. Restore SERVE_CLIENT=false and APP_ORIGIN=http://localhost:5173 for nor
 Local HTTP rehearsal does not verify HTTPS, HSTS, or production cookies.
 
 HOSTED BUILD AND START (service root contains server/ and client/)
-Set APP_ORIGIN to the public HTTPS origin. Set GMAIL_USER and GMAIL_APP_PASSWORD
-as protected server variables; verify SMTP delivery from this host. See AUTH_SETUP.md.
+Set APP_ORIGIN to your Render HTTPS origin. Configure MAILGUN_DOMAIN,
+MAILGUN_API_KEY and MAILGUN_REGION on the server. Check real delivery to the
+verified sandbox inboxes from the hosted app. See AUTH_SETUP.md.
 
 Build: npm ci --prefix server --omit=dev && npm ci --prefix client --include=dev && npm run build --prefix client
 Start: npm start --prefix server

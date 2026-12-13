@@ -6,7 +6,7 @@ Use this complete example to trace the module concepts, run the exercises, and a
 
 ## Normal app setup
 
-First complete [Gmail verification and OTP setup](task-app/AUTH_SETUP.md). Add `APP_ORIGIN`, `GMAIL_USER`, and `GMAIL_APP_PASSWORD` to this module's server `.env`; keep your existing database/session settings. Reinstall server dependencies from the updated lockfile.
+First complete [Mailgun verification and sign-in setup](task-app/AUTH_SETUP.md). Set `APP_ORIGIN`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` in this module's server `.env`. Keep the database and session settings. Reinstall server dependencies from the updated lockfile.
 
 From the repository root:
 
@@ -72,7 +72,7 @@ node --test contract-bridge.test.mjs identity-state.test.mjs
 
 These 11 continuity tests need no packages, database, email delivery, or real factor. `contract-bridge.mjs` explains the Module 3/4 API mismatch. `identity-state.mjs` demonstrates hashed email-token and pending-MFA state transitions. Its injected factor verifier is a test fixture, not TOTP/WebAuthn.
 
-The app includes Gmail verification links and email-based two-step login. Password recovery and authenticator/passkey enrollment are separate extensions. The continuity exercises remain isolated concept models; the integrated workflow is in `task-app/server/auth.js` and `identity.js`. No Module 3 records are migrated or assigned an owner automatically.
+The app includes Mailgun verification links and email-based two-step login. Password recovery and authenticator/passkey enrollment are separate extensions. The continuity exercises remain isolated concept models; the integrated workflow is in `task-app/server/auth.js` and `identity.js`. No Module 3 records are migrated or assigned an owner automatically.
 
 ## Boundaries and next steps
 

@@ -65,7 +65,7 @@ For the easiest first run, use Module 2. For a full-stack demo without a databas
 
 Read [Course progression](docs/COURSE_PROGRESSION.md) before combining code. Module 3 and Module 4 differ in task fields, response shapes, validation limits, and dependency versions. Module 4 is not a drop-in replacement for Module 3. Maintain one evolving project of your own and adapt each feature deliberately. Use these module folders as reference examples as you build, test, and explain your implementation.
 
-Modules 4–8 use **Gmail through Nodemailer**: registration sends a verification link, and password login sends a six-digit OTP. Complete [the authentication setup guide](docs/AUTHENTICATION.md) before running a normal Task App. Password recovery and authenticator/passkey enrollment remain separate extensions. Email-based two-step login is distinguished from stronger MFA in lesson 4.16.
+Modules 4–8 use **Mailgun over HTTPS**: registration sends a verification link, and password login sends a six-digit OTP. Complete [the authentication setup guide](docs/AUTHENTICATION.md) before running a normal Task App. Password recovery and authenticator/passkey enrollment remain separate extensions. Email-based two-step login is distinguished from stronger MFA in lesson 4.16.
 
 ## Configure and share safely
 

@@ -18,8 +18,7 @@
     "express": "^5.1.0",
     "express-rate-limit": "^8.1.0",
     "express-session": "^1.18.2",
-    "mongoose": "^8.19.0",
-    "nodemailer": "10.3.1"
+    "mongoose": "^8.19.0"
   },
   "devDependencies": {
     "supertest": "^7.1.4"
