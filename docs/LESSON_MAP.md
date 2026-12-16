@@ -30,29 +30,29 @@ Build a local interface with props, state, forms, lists, and routes.
 | --- | --- |
 | 2.1 - Introduction to React | [JSX and welcome component](../module-02/lesson-examples/2.1/README.md), [Campus Events app](../module-02/react-events/README.md) |
 | 2.2 - JavaScript Essentials for React | [campus-events.mjs and run instructions](../module-02/lesson-examples/2.2/README.md) |
-| 2.3 - Setting Up the React Development Environment | [README.md](../module-02/README.md) |
-| 2.4 - Creating a React Application with Vite | [README.md](../module-02/README.md) |
-| 2.5 - Understanding the React Application Structure | [react-events/index.html](../module-02/react-events/index.html) |
-| 2.6 - JSX and Rendering Content | [lesson-examples/2.6/App.jsx](../module-02/lesson-examples/2.6/App.jsx) |
-| 2.7 - Creating Functional Components | [lesson-examples/2.7/App.jsx](../module-02/lesson-examples/2.7/App.jsx) |
-| 2.8 - Designing Reusable Components | [lesson-examples/2.8/App.jsx](../module-02/lesson-examples/2.8/App.jsx) |
-| 2.9 - Styling React Components and Using Assets | [lesson-examples/2.9/App.jsx](../module-02/lesson-examples/2.9/App.jsx) |
-| 2.10- Passing Data with Props | [lesson-examples/2.10/App.jsx](../module-02/lesson-examples/2.10/App.jsx) |
-| 2.11- Composing Components with children | [lesson-examples/2.11/App.jsx](../module-02/lesson-examples/2.11/App.jsx) |
-| 2.12 - Rendering Lists and Using Keys | [lesson-examples/2.12/App.jsx](../module-02/lesson-examples/2.12/App.jsx) |
-| 2.13 - Conditional Rendering | [lesson-examples/2.13/App.jsx](../module-02/lesson-examples/2.13/App.jsx) |
+| 2.3 - Setting Up the React Development Environment | [Setup commands](../module-02/lesson-examples/2.3/README.md) |
+| 2.4 - Creating a React Application with Vite | [Video frontend and scaffold instructions](../module-02/lesson-examples/2.4/README.md) |
+| 2.5 - Understanding the React Application Structure | [Trace the video frontend](../module-02/lesson-examples/2.5/README.md) |
+| 2.6 - JSX and Rendering Content | [JSX and image examples](../module-02/lesson-examples/2.6/README.md) |
+| 2.7 - Creating Functional Components | [Component and export examples](../module-02/lesson-examples/2.7/README.md) |
+| 2.8 - Designing Reusable Components | [Lesson code](../module-02/lesson-examples/2.8/App.jsx), [video edit](../module-02/lesson-examples/2.8/video/App.jsx) |
+| 2.9 - Styling React Components and Using Assets | [Styles and asset examples](../module-02/lesson-examples/2.9/README.md) |
+| 2.10 - Passing Data with Props | [Lesson code](../module-02/lesson-examples/2.10/App.jsx), [video edit](../module-02/lesson-examples/2.10/video/App.jsx) |
+| 2.11 - Composing Components with children | [Lesson code](../module-02/lesson-examples/2.11/App.jsx), [video edit](../module-02/lesson-examples/2.11/video/App.jsx) |
+| 2.12 - Rendering Lists and Using Keys | [Lesson code](../module-02/lesson-examples/2.12/App.jsx), [video empty-list example](../module-02/lesson-examples/2.12/video/App.jsx) |
+| 2.13 - Conditional Rendering | [Video view states and JSX fragments](../module-02/lesson-examples/2.13/README.md) |
 | 2.14 - Handling Events in React | [lesson-examples/2.14/App.jsx](../module-02/lesson-examples/2.14/App.jsx) |
 | 2.15 - Introducing State with useState | [lesson-examples/2.15/App.jsx](../module-02/lesson-examples/2.15/App.jsx) |
-| 2.16 - Updating State Correctly | [lesson-examples/2.16/App.jsx](../module-02/lesson-examples/2.16/App.jsx) |
+| 2.16 - Updating State Correctly | [Counter and state update snippets](../module-02/lesson-examples/2.16/README.md) |
 | 2.17 - Sharing State Between Components | [lesson-examples/2.17/App.jsx](../module-02/lesson-examples/2.17/App.jsx) |
 | 2.18 - Building Controlled Forms | [lesson-examples/2.18/App.jsx](../module-02/lesson-examples/2.18/App.jsx) |
 | 2.19 - Form Submission and Frontend Validation | [lesson-examples/2.19/App.jsx](../module-02/lesson-examples/2.19/App.jsx) |
 | 2.20 - Introducing React Router | [lesson-examples/2.20/App.jsx](../module-02/lesson-examples/2.20/App.jsx) |
 | 2.21 - Building Navigation and Shared Layouts | [lesson-examples/2.21/App.jsx](../module-02/lesson-examples/2.21/App.jsx) |
 | 2.22 - Dynamic Routes and Programmatic Navigation | [lesson-examples/2.22/App.jsx](../module-02/lesson-examples/2.22/App.jsx) |
-| 2.23 - Organizing the Project Frontend | [lesson-examples/2.23/App.jsx](../module-02/lesson-examples/2.23/App.jsx) |
-| 2.24 - Debugging Common React Problems | [README.md](../module-02/README.md) |
-| 2.25 - Project Proposal and the Frontend-to-API Plan | [README.md](../module-02/README.md) |
+| 2.23 - Organizing the Project Frontend | [Lesson code](../module-02/lesson-examples/2.23/App.jsx), [video data edit](../module-02/lesson-examples/2.23/video/data/events.js) |
+| 2.24 - Debugging Common React Problems | [Import debugging exercise](../module-02/lesson-examples/2.24/README.md) |
+| 2.25 - Project Proposal and the Frontend-to-API Plan | [Form referenced in the video](../module-02/lesson-examples/2.25/README.md) |
 ## Module 3: Node, Express, and MongoDB
 
 Run a CRUD API and verify its request/response contract.

@@ -55,4 +55,4 @@ Replace events with your own resource while keeping stable IDs, clear props, and
 
 ## Focused lesson examples
 
-Start with [2.1 Introduction to React](lesson-examples/2.1/README.md) for the JSX heading and welcome component, then run the standalone JavaScript demo in [2.2 JavaScript Essentials for React](lesson-examples/2.2/README.md). The [lesson examples guide](lesson-examples/README.md) also covers the React practice template and examples for lessons 2.6–2.23. The [lesson map](../docs/LESSON_MAP.md) connects every Canvas lesson with its source and practice task.
+Start with [2.1 Introduction to React](lesson-examples/2.1/README.md) for the JSX heading and welcome component, then run the standalone JavaScript demo in [2.2 JavaScript Essentials for React](lesson-examples/2.2/README.md). The [lesson examples guide](lesson-examples/README.md) links to the code from the videos and explains how to use the React practice template. The [lesson map](../docs/LESSON_MAP.md) connects every Canvas lesson with its source and practice task.
