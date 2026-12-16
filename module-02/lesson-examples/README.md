@@ -1,6 +1,6 @@
 # Practice one React lesson at a time
 
-Use these complete files with lessons 2.6–2.23. Each numbered folder is a separate example, not a set of files to paste together. The full Campus Events project remains in `../react-events`.
+Start with the [2.1 JSX heading and welcome component](2.1/README.md) and the [2.2 JavaScript event-data script](2.2/README.md). The JavaScript script runs directly in Node.js. Use the React practice template for Lesson 2.1 and the examples from lessons 2.6–2.23. The full Campus Events project is in [`../react-events`](../react-events/README.md).
 
 ## First setup
 
@@ -17,7 +17,7 @@ Open the localhost URL printed by Vite. The default example shows a React Worksh
 
 ## Select a lesson
 
-Preserve any changes you want to keep before replacing a practice file. Copy the contents of the numbered example folder into your practice app’s `src` folder. Replace `App.jsx`; for 2.9 also copy `App.css`, and for 2.23 also copy `components`, `data`, and `pages`. Keep `src/main.jsx` from the template.
+Preserve any changes you want to keep before replacing a practice file. Copy the example's source files into your practice app's `src` folder. Replace `App.jsx` and keep `src/main.jsx` from the template. For 2.1 also copy `WelcomeMessage.jsx`. For 2.9 also copy `App.css`. For 2.23 also copy `components`, `data`, and `pages`.
 
 For example, after copying the files from `2.18`, run the practice app and enter text to observe the controlled form and live preview. Run `npm run build` from the practice folder to check imports and JSX. A successful build does not replace testing the interaction.
 

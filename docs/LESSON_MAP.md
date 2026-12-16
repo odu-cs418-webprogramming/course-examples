@@ -28,8 +28,8 @@ Build a local interface with props, state, forms, lists, and routes.
 
 | Lesson | Source or practice path inside this repository |
 | --- | --- |
-| 2.1 - Introduction to React | [README.md](../module-02/README.md) |
-| 2.2 - JavaScript Essentials for React | [README.md](../module-02/README.md) |
+| 2.1 - Introduction to React | [JSX and welcome component](../module-02/lesson-examples/2.1/README.md), [Campus Events app](../module-02/react-events/README.md) |
+| 2.2 - JavaScript Essentials for React | [campus-events.mjs and run instructions](../module-02/lesson-examples/2.2/README.md) |
 | 2.3 - Setting Up the React Development Environment | [README.md](../module-02/README.md) |
 | 2.4 - Creating a React Application with Vite | [README.md](../module-02/README.md) |
 | 2.5 - Understanding the React Application Structure | [react-events/index.html](../module-02/react-events/index.html) |
