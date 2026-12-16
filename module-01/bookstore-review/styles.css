@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font: 24px/1.5 system-ui, sans-serif;
+  color: #18343e;
+  background: #f3f9f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main {
+  margin: 30px auto;
+  max-width: 920px;
+  padding: 0 34px;
+}
+
+.brand {
+  margin: 0 0 18px;
+  color: #066868;
+  font-weight: 750;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.12;
+  margin: 12px 0;
+}
+
+form {
+  margin-top: 24px;
+  background: white;
+  padding: 28px;
+  border: 1px solid #aabdb7;
+  border-radius: 18px;
+}
+
+label,
+input,
+textarea {
+  display: block;
+  width: 100%;
+}
+
+label {
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+  border: 1px solid #7a928c;
+  border-radius: 8px;
+  padding: 8px 16px;
+}
+
+input,
+textarea {
+  margin-bottom: 14px;
+}
+
+input {
+  width: 6rem;
+}
+
+button {
+  background: #006868;
+  border-color: #006868;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+output {
+  font-weight: 650;
+  display: block;
+  margin-top: 16px;
+  min-height: 1.5em;
+}
+
+output[data-success="false"] {
+  color: #934222;
+}
