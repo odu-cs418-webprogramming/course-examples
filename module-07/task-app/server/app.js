@@ -88,7 +88,7 @@ export function createApp({ User, Task, store, secret, mailer, appOrigin = 'http
   });
   app.patch('/api/tasks/:id', async (req, res) => {
     const update = taskInput(req.body, true);
-    const task = await Task.findOneAndUpdate({ _id: req.params.id, owner: req.user._id }, { $set: update }, { new: true, runValidators: true });
+    const task = await Task.findOneAndUpdate({ _id: req.params.id, owner: req.user._id }, { $set: update }, { returnDocument: 'after', runValidators: true });
     if (!task) throw fail(404, 'Task not found.');
     res.json({ task: publicTask(task) });
   });

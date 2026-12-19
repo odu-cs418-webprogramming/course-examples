@@ -41,7 +41,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       const digest = hashToken(token);
       const saved = await User.findOneAndUpdate({ _id: user._id, emailVerifiedAt: null, ...cooldown('verificationSentAt') }, {
         $set: { verificationTokenHash: digest, verificationExpiresAt: new Date(now() + LINK_MINUTES * 60000), verificationSentAt: new Date(now()) }
-      }, { new: true });
+      }, { returnDocument: 'after' });
       if (!saved) throw new AuthError(429, 'Wait 60 seconds before requesting another verification link.', 'EMAIL_COOLDOWN');
       const url = verificationPage(appOrigin, token);
       await deliver({ to: user.email, subject: 'Verify your CS418 practice account',
@@ -53,7 +53,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       // The conditional update consumes the link once, even with concurrent clicks.
       const user = await User.findOneAndUpdate({ verificationTokenHash: hashToken(token),
         verificationExpiresAt: { $gt: new Date(now()) }, emailVerifiedAt: null
-      }, { $set: { emailVerifiedAt: new Date(now()) }, $unset: { verificationTokenHash: '', verificationExpiresAt: '' } }, { new: true });
+      }, { $set: { emailVerifiedAt: new Date(now()) }, $unset: { verificationTokenHash: '', verificationExpiresAt: '' } }, { returnDocument: 'after' });
       return Boolean(user);
     },
     async sendLoginCode(user) {
@@ -63,7 +63,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       const digest = codeHash(String(user._id), challenge, code);
       const saved = await User.findOneAndUpdate({ _id: user._id, emailVerifiedAt: { $ne: null }, ...cooldown('loginCodeSentAt') }, {
         $set: { loginChallenge: challenge, loginCodeHash: digest, loginCodeExpiresAt: new Date(expiresAt), loginCodeAttempts: 0, loginCodeSentAt: new Date(now()) }
-      }, { new: true });
+      }, { returnDocument: 'after' });
       if (!saved) throw new AuthError(429, 'Wait 60 seconds before requesting another login code.', 'OTP_COOLDOWN');
       await deliver({ to: user.email, subject: 'Your CS418 sign-in code',
         text: `Your sign-in code is: ${code}\n\nIt expires in ${OTP_MINUTES} minutes. Enter it in the browser where you entered your password. Use the newest code only. If you did not request this code, do not share it or enter it.`
@@ -76,7 +76,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       // Increment before comparing: parallel requests cannot bypass the attempt limit.
       const user = await User.findOneAndUpdate({ _id: pending.userId, loginChallenge: pending.challenge,
         emailVerifiedAt: { $ne: null }, loginCodeExpiresAt: { $gt: new Date(now()) }, loginCodeAttempts: { $lt: MAX_OTP_ATTEMPTS }
-      }, { $inc: { loginCodeAttempts: 1 } }, { new: true }).select('+loginCodeHash');
+      }, { $inc: { loginCodeAttempts: 1 } }, { returnDocument: 'after' }).select('+loginCodeHash');
       if (!user) throw new AuthError(401, 'This code expired, was replaced, or reached its attempt limit. Request a new code or start again.', 'OTP_INVALID');
       const expected = Buffer.from(user.loginCodeHash, 'hex');
       const supplied = Buffer.from(codeHash(String(user._id), pending.challenge, code), 'hex');
@@ -86,7 +86,7 @@ export function makeIdentity({ User, mailer, secret, appOrigin, now = Date.now }
       // A second conditional update makes a correct code single-use.
       const accepted = await User.findOneAndUpdate({ _id: user._id, loginChallenge: pending.challenge,
         loginCodeHash: user.loginCodeHash, loginCodeExpiresAt: { $gt: new Date(now()) }, emailVerifiedAt: { $ne: null }
-      }, { $unset: { loginChallenge: '', loginCodeHash: '', loginCodeExpiresAt: '' } }, { new: true });
+      }, { $unset: { loginChallenge: '', loginCodeHash: '', loginCodeExpiresAt: '' } }, { returnDocument: 'after' });
       if (!accepted) throw new AuthError(401, 'This code has already been used or replaced. Start again.', 'OTP_INVALID');
       return accepted;
     }

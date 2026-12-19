@@ -78,7 +78,7 @@ export function installProjectRoutes(app, { Project, ProjectTask, requireUser })
       update.completed = req.body.completed;
     }
     if (!Object.keys(update).length) throw new AppError(400, 'Supply a task change.');
-    const task = await ProjectTask.findOneAndUpdate({ _id: id, owner: req.user._id }, { $set: update }, { new: true, runValidators: true });
+    const task = await ProjectTask.findOneAndUpdate({ _id: id, owner: req.user._id }, { $set: update }, { returnDocument: 'after', runValidators: true });
     if (!task) throw new AppError(404, 'Task not found.');
     res.json({ task: publicTask(task) });
   });
