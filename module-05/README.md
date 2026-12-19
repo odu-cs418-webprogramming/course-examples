@@ -4,6 +4,8 @@ Retain the account/task flow while improving input rules, response contracts, sa
 
 Use this complete example to trace the module concepts, run the exercises, and adapt the relevant features to your project. Read [course progression](../docs/COURSE_PROGRESSION.md) when building on earlier work.
 
+For Milestone 2, follow the [Projects and Tasks integration walkthrough](milestone-2-walkthrough/README.md). It creates a separate practice copy of the Module 5 app with two related MongoDB models, a React task detail view, confirmed CRUD, and owner-scoped API tests. Use it to complete your own core feature workflow before Module 6.
+
 ## Normal app setup
 
 Complete the [Getting Started guide](../GETTING_STARTED.md) if this is your first time running a course example. The normal app needs MongoDB for persistent accounts and tasks and Mailgun for email verification and sign-in codes.
