@@ -12,8 +12,8 @@ REQUIREMENTS
 - A terminal opened in this task-api folder (beside package.json).
 
 The lockfile supplied with this package resolves Express 5.3.0,
-Mongoose 9.11.4, and dotenv 17.4.2. The package.json ranges permit later
-compatible versions; use npm ci to reproduce the supplied lockfile.
+Mongoose 9.13.6, and dotenv 17.4.2. Mongoose is pinned to the tested
+version. Use npm ci to reproduce the supplied lockfile.
 
 START THE COMPLETE API
 

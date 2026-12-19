@@ -25,7 +25,7 @@ The event domain in Module 2 and task domain in Module 3 teach transferable patt
 | Single/create/update response | A task object directly | `{ task }` |
 | Error response | `{ message }` | `{ error }` |
 | Authentication | None | Session cookie and CSRF protection |
-| Database dependency | Mongoose 9 | Mongoose 8 |
+| Database dependency | Mongoose 9 | Mongoose 9 |
 
 Module 5 expands errors to `{ error, code, fields, requestId }`. Read the actual request/response tests for edge cases. The later list endpoint caps results at 100; it does not preserve Module 3's pagination. These are different teaching decisions, not a migration plan.
 
