@@ -2,9 +2,11 @@
 
 Use this module with Canvas lessons 1.1–1.11. For the Git exercises, practice in your assigned course repository. Use the example below to follow the HTTP requests and responses in Lesson 1.7.
 
+**First time here?** Complete the [Getting Started guide](../GETTING_STARTED.md) to install Git, VS Code, Node.js and npm, download the repository, and learn how to use the terminal. Then follow the [bookstore demo walkthrough](#lesson-17--run-the-bookstore-review-demo).
+
 ## Trace the workflow
 
-From your own repository directory, inspect the current state:
+Open the assigned course repository in VS Code using the instructions in Canvas. Open an integrated terminal in that repository's root folder, then inspect the current state:
 
 ```powershell
 git status
@@ -14,7 +16,7 @@ git log --oneline -5
 
 `status` distinguishes unstaged, staged, and untracked work. The branch command identifies the current branch. The log lists committed checkpoints; it does not show unsaved or uncommitted work.
 
-Make a small meaningful README change. Inspect and commit only that intended file:
+Open your assigned repository's `README.md` in VS Code, add a sentence describing the project, and save the file. Inspect and commit that intended change:
 
 ```powershell
 git diff -- README.md
@@ -32,15 +34,15 @@ For a user creating a record, identify the browser action, HTTP method and path,
 
 ## Lesson 1.7 — Run the bookstore review demo
 
-The [bookstore review demo](bookstore-review/) uses HTML, CSS, and JavaScript. Use the course’s Node.js 24.x runtime to serve the page and handle review requests. The demo uses built-in Node.js modules and stores reviews in memory until you stop the server.
+The [bookstore review demo](bookstore-review/) uses HTML, CSS, and JavaScript. Node.js serves the page and handles review requests. The demo uses built-in Node.js modules and stores reviews in memory until you stop the server. No database, npm dependency installation, or other service is required.
 
-1. Open a terminal at the root of your local `course-examples` folder and run this command.
+1. Open a terminal at the root of your local `course-examples` folder. Run this command with Node.js.
 
    ```bash
    node module-01/bookstore-review/server.mjs
    ```
 
-2. Leave that terminal running. Open [the practice bookstore](http://127.0.0.1:18784/) in Chrome. Open Developer Tools and select **Network** before submitting the form.
+2. Look for `Lesson 1.7 practice bookstore is ready at http://127.0.0.1:18784/` in the terminal. Leave that terminal running. Open [the practice bookstore](http://127.0.0.1:18784/) in Chrome. Right-click the page and select **Inspect** to open Developer Tools. Select **Network** before submitting the form.
 3. Leave the rating at `5` and keep the sample comment. Select **Submit review**, then select the `reviews` request in Network. **Headers** shows `POST /api/books/42/reviews` and status `201 Created`. **Payload** shows the rating and comment you sent. **Response** shows the saved review, including its ID.
 4. Change the rating to `9` and submit again. Select the new `reviews` request. **Headers** shows status `422`, and **Response** shows the message “Choose a rating from 1 to 5.” The server checks the rating when it processes the request.
 5. Press **Ctrl+C** in the terminal to stop the server.

@@ -4,18 +4,15 @@ Welcome to the CS418 course examples. I have organized these examples to help yo
 
 Use these examples alongside your Canvas lessons. Check Canvas for assignments, grading criteria, and due dates. Module 1 includes Git and architecture practice and a runnable bookstore review demo. Use the [lesson-to-code map](docs/LESSON_MAP.md) to find the files and checks for each Canvas lesson.
 
-## Get the course examples
+**Practice and coursework:** The examples in this repository are provided for your reference and practice. You are encouraged to run the examples, make changes in your local copy, and experiment with the code. You do not need to submit your practice changes. Regular hands-on practice will strengthen your programming skills and help you apply what you learn to your own class project. Submit the work specified in your Canvas assignments.
 
-The course repository is [odu-cs418-webprogramming/course-examples](https://github.com/odu-cs418-webprogramming/course-examples). I maintain one folder per module so you can find the code that matches your current Canvas lesson.
+## Start here in Module 1
 
-From the directory where you keep your coursework, run:
+**[Getting started — install the tools and run the course examples](GETTING_STARTED.md)**
 
-```powershell
-git clone https://github.com/odu-cs418-webprogramming/course-examples.git
-cd course-examples
-```
+Complete this one-time guide before running your first example. It covers Git, VS Code, Node.js 24.x, npm, downloading the repository, working with the terminal, and common setup errors on Windows and macOS. Then open the README for your current module below.
 
-Open this folder in VS Code and choose the module README below. Clone the repository once; you do not need a separate repository for each module. To receive later updates in an unchanged reference copy, run `git pull --ff-only` from `course-examples`. Keep your experiments and assessed project in a separate repository. See [the GitHub guide](docs/GITHUB_SHARING.md) for the ZIP alternative and update instructions.
+Use one reference copy of this repository throughout the course. See [the GitHub coursework guide](docs/GITHUB_SHARING.md) for receiving updates and managing your own project.
 
 ## Choose an example
 
@@ -33,6 +30,7 @@ Open this folder in VS Code and choose the module README below. Clone the reposi
 ```text
 course-examples/
 ├── README.md
+├── GETTING_STARTED.md
 ├── .gitignore
 ├── .nvmrc
 ├── docs/
@@ -51,29 +49,6 @@ course-examples/
 └── module-08/  README.md + task-app/
 ```
 
-## Before running code
-
-Use **Node.js 24.x with npm** as the common course runtime. Module 3 requires that major version, and it works across the examples in this repository. `.nvmrc` records the choice for compatible version managers; it does not install Node. Check `node --version` in the terminal you will use.
-
-Follow the run commands in the README for your example. For examples with a `package.json` and lockfile, `npm ci` installs their recorded dependencies. Keep those lockfiles when sharing. PowerShell commands use `Copy-Item`. On macOS or Linux, use `cp`. If PowerShell blocks `npm.ps1`, use `npm.cmd` for the same commands.
-
-Run one module at a time: APIs normally use port 3000; Vite normally uses 5173. Stop servers with Ctrl+C before switching. Use `localhost` consistently for the browser to avoid cookie/origin confusion. Modules 4–8 have separate example databases and cookie names; an account created in one example is not automatically present in another.
-
-For your first React example, use Module 2. For a full-stack demo without a database or paid API key, use Module 7 or 8's explicitly labeled memory demo. To enable live planning, follow the [Module 7 Gemini setup](module-07/task-app/GEMINI_SETUP.md) or [Module 8 Gemini setup](module-08/task-app/GEMINI_SETUP.md).
-
-## Run the Lesson 1.7 bookstore review demo
-
-1. Open a terminal in the cloned `course-examples` folder. Check that Node.js is available with `node --version`.
-2. Start the demo from that folder. It uses built-in Node.js modules.
-
-   ```bash
-   node module-01/bookstore-review/server.mjs
-   ```
-
-3. Leave the terminal running and open [the bookstore review form](http://127.0.0.1:18784/) in your browser.
-4. Try ratings of `5` and `9` to see the success and validation responses. Follow the [Lesson 1.7 walkthrough](module-01/README.md#lesson-17--run-the-bookstore-review-demo) to inspect both requests in Chrome DevTools.
-5. Press **Ctrl+C** in the terminal to stop the server when you finish.
-
 ## How to learn across modules
 
 Read [Course progression](docs/COURSE_PROGRESSION.md) before combining code. Module 3 and Module 4 differ in task fields, response shapes, validation limits, and dependency versions. Module 4 is not a drop-in replacement for Module 3. Maintain one evolving project of your own and adapt each feature deliberately. Use these module folders as reference examples as you build, test, and explain your implementation.
@@ -88,4 +63,4 @@ The root `.gitignore` covers dependency folders, generated builds, logs, and loc
 
 Use [Testing your examples](docs/VERIFICATION.md) to understand the expected checks and what you still need to verify in your own environment. Each app also includes a `README.txt` and practice notes with additional exercises. Numbered lesson references point to your Canvas course.
 
-This repository contains our web programming exercises.” 
+This repository contains our web programming exercises.

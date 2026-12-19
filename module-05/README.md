@@ -2,46 +2,69 @@
 
 Retain the account/task flow while improving input rules, response contracts, safe errors, loading states, cancellation, and a built-client deployment path.
 
-Use this complete example to trace the module concepts, run the exercises, and adapt the relevant features to your project. Read [course progression](../docs/COURSE_PROGRESSION.md) when building on earlier work. Use Node.js 24.x for these examples.
+Use this complete example to trace the module concepts, run the exercises, and adapt the relevant features to your project. Read [course progression](../docs/COURSE_PROGRESSION.md) when building on earlier work.
 
 ## Normal app setup
 
-First complete [Mailgun verification and sign-in setup](task-app/AUTH_SETUP.md). Set `APP_ORIGIN`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` in this module's server `.env`. Keep the database and session settings. Reinstall server dependencies from the updated lockfile.
+Complete the [Getting Started guide](../GETTING_STARTED.md) if this is your first time running a course example. The normal app needs MongoDB for persistent accounts and tasks and Mailgun for email verification and sign-in codes.
 
-From the repository root:
+### 1. Install the dependencies
 
-```powershell
+Open the VS Code terminal at the repository root. Run the following commands on Windows or macOS:
+
+```bash
 cd module-05/task-app
 npm ci --prefix server --include=dev
 npm ci --prefix client --include=dev
-if (!(Test-Path server/.env)) { Copy-Item server/.env.example server/.env }
 ```
 
-Copy the template only on first setup. Edit `server/.env`: set `MONGODB_URI` to your own practice database and replace `SESSION_SECRET` with the output of:
+### 2. Configure the server
 
-```powershell
+Open an integrated terminal in the `server` folder. Follow the [environment file instructions](../GETTING_STARTED.md#6-understand-environment-files) to copy `.env.example` to `.env` if needed. Then run `cd ..` to return to `task-app`.
+
+Open `server/.env` in VS Code and configure the following settings:
+
+- Set `MONGODB_URI` to your practice database, using `cs418_module5` as the database name. Follow the [database setup guide](../docs/DATABASE_SETUP.md) for Atlas or local MongoDB.
+- On first setup, generate `SESSION_SECRET` with the command below and paste its output as the setting’s value. Keep your existing valid secret on later runs.
+- Keep `PORT=3000`, `NODE_ENV=development` and `APP_ORIGIN=http://localhost:5173`. For local Vite development, use `SERVE_CLIENT=false` and `TRUST_PROXY_HOPS=0`.
+- Follow the [Mailgun setup guide](task-app/AUTH_SETUP.md) to authorize two test inboxes you control and fill in `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION`.
+
+```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Keep `NODE_ENV=development` for local work. The example database is `cs418_module5`. [Database setup](../docs/DATABASE_SETUP.md) covers local MongoDB and Atlas. Accounts/data from other module databases are not copied automatically.
+Save `server/.env`. Register your practice account in this module because each module uses a separate database.
 
-Terminal 1, starting in `task-app`:
+### 3. Start the backend and frontend
 
-```powershell
-cd server
-npm run dev
+Open two integrated terminals in `module-05/task-app` (see [how to open two terminals](../GETTING_STARTED.md#use-two-terminals-for-a-frontend-and-backend)).
+
+In Terminal 1, run:
+
+```bash
+npm run dev --prefix server
 ```
 
-Terminal 2, also starting in `task-app`:
+Look for a terminal message with `"event":"listening"` and `"port":3000`. Keep the backend running. Open [http://localhost:3000/api/health](http://localhost:3000/api/health) in Chrome. You should see `{"status":"ready"}` once the database is available.
 
-```powershell
-cd client
-npm run dev
+In Terminal 2, run:
+
+```bash
+npm run dev --prefix client
 ```
 
-Open `http://localhost:5173`. Register with an email inbox you can open and a practice passphrase of 15–128 characters. Open the verification link and select **Verify email**. Once the app says **Email verified**, select **Return to Task App** and sign in with your email, password, and emailed code. Add, toggle, and delete a task. Reload to check that your changes were saved. Sign in as another account in a separate browser profile and verify it cannot access the first account's tasks.
+Vite should print `http://localhost:5173/`. If it selects another port, stop the earlier running module and restart this client. Keep both terminals running while you use the app. The client forwards `/api` requests to Express on port 3000.
 
-The Vite proxy forwards relative `/api` calls to Express on port 3000. Run only one module's servers at a time and use `localhost` consistently.
+### 4. Check that the app works
+
+1. Open [http://localhost:5173](http://localhost:5173). The Task App sign-in page should appear.
+2. Select **Need an account?**. Enter one of your authorized Mailgun inboxes and a practice passphrase of 15–128 characters. Select **Register and send verification link**.
+3. Open the email verification link on the same computer where the servers are running. Select **Verify email**. Wait for **Email verified**, then select **Return to Task App**.
+4. Enter the verified email and password, select **Send login code**, then copy the six-digit one-time code from your email. Select **Verify code and sign in**. If email is delayed or a link expires, follow the [authentication troubleshooting steps](../docs/AUTHENTICATION.md#4-register-and-verify-your-email).
+5. Enter a task title such as `Review Module 5`, select **Add task**, then select **Toggle status**. Reload the page to confirm that the task and its updated status are still there. Delete it, confirm if the app asks, and reload again to confirm that it stays deleted. Add a new practice task called `Private task for account 1` and leave it saved.
+6. In a [separate browser window](../GETTING_STARTED.md#test-with-two-browser-accounts), register and sign in with your second authorized test inbox. Confirm the second account cannot see `Private task for account 1`. Return to the first profile and delete the practice task when finished.
+
+When you finish, press Ctrl+C in both the backend and frontend terminals.
 
 ## Code to study
 
@@ -65,7 +88,25 @@ This runs server, client-helper, and practice tests plus a production client bui
 
 ## Built-client rehearsal
 
-Build the client, stop Vite, set `SERVE_CLIENT=true` and `APP_ORIGIN=http://localhost:3000` in `server/.env`, and restart the local server. Open `http://localhost:3000`: Express now serves the built client and API together. Rebuild after source changes. Restore `SERVE_CLIENT=false` and `APP_ORIGIN=http://localhost:5173` to return to Vite development, then restart Express. Keep the Mailgun settings configured in both modes. This HTTP rehearsal does not prove production HTTPS or cookie configuration.
+After completing the normal local setup, practice how the client and API will run together on Render.
+
+1. Stop the Vite and Express servers with Ctrl+C in their terminals. Open a terminal in `module-05/task-app` and build the client.
+
+   ```bash
+   npm run build --prefix client
+   ```
+
+2. In `server/.env`, change `SERVE_CLIENT=true` and `APP_ORIGIN=http://localhost:3000`. Keep `NODE_ENV=development`, `TRUST_PROXY_HOPS=0` and your database and Mailgun settings.
+3. In `task-app`, start Express using:
+
+   ```bash
+   npm run dev --prefix server
+   ```
+
+4. Open [http://localhost:3000](http://localhost:3000). Express now serves the built client and API together. Sign in and add a task to confirm that the application still works. Rebuild the client whenever its source changes.
+5. Stop Express. To return to normal Vite development, restore `SERVE_CLIENT=false` and `APP_ORIGIN=http://localhost:5173` in `.env`, then follow the two-terminal startup instructions above.
+
+This rehearsal uses local HTTP. Complete the deployment checks separately with the public HTTPS URL to verify hosted sessions and email delivery.
 
 ## Deploy on Render Free with Atlas
 

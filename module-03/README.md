@@ -4,25 +4,28 @@
 
 ## Setup
 
-Use Node.js **24.x**. From the repository root:
+Complete the [Getting Started guide](../GETTING_STARTED.md) first. This example needs a running MongoDB database. Follow the [database setup guide](../docs/DATABASE_SETUP.md) to use either Atlas or an installed local MongoDB server.
 
-```powershell
-cd module-03/task-api
-npm ci
-if (!(Test-Path .env)) { Copy-Item .env.example .env }
-```
+1. Open the VS Code terminal at the repository root. Navigate to the backend folder and install its dependencies.
 
-Copy the environment template only on first setup; keep an already configured `.env`. Set `MONGODB_URI` in `.env` for your local server or Atlas database. See [database setup](../docs/DATABASE_SETUP.md). A VS Code database connection alone does not configure this app.
+   ```bash
+   cd module-03/task-api
+   npm ci
+   ```
 
-```powershell
-npm start
-```
+2. From `task-api`, [create a local `.env` from `.env.example`](../GETTING_STARTED.md#6-understand-environment-files) if you have not created one yet. Open `.env` in VS Code and set `MONGODB_URI` to your own database using the `module3_tasks` database name. Keep `PORT=3000`. Save the file.
 
-The API should start listening on port 3000 after connecting to MongoDB. `npm run dev` enables Node's file watcher. A startup failure means configuration or database access must be resolved before continuing. Keep credentials out of terminal output and source code.
+3. Start the API from the `task-api` folder.
+
+   ```bash
+   npm start
+   ```
+
+The terminal should display `Database connected.` and `API listening at http://localhost:3000`. Leave it running and open [http://localhost:3000/api/health](http://localhost:3000/api/health) in your browser. You should see `{"status":"ok"}`. The API provides JSON responses and has no React interface. Keep the API running for the next exercise. Use `npm run dev` instead of `npm start` if you want Node to restart after JavaScript changes.
 
 ## First request flow
 
-In a second PowerShell terminal:
+On Windows, open a second PowerShell terminal (right-click `task-api` in VS Code Explorer and choose **Open in Integrated Terminal**). Execute the commands below in order. The `$created` variable stores the new task so that the update and delete commands can use its ID.
 
 ```powershell
 Invoke-RestMethod http://localhost:3000/api/health
@@ -33,6 +36,16 @@ Invoke-RestMethod -Method Delete -Uri "http://localhost:3000/api/tasks/$($create
 ```
 
 Creation returns a task with `id`; the list returns `{ items, page, limit }`; patch returns the updated task. Delete removes the practice task. Try a blank title, an unknown field, a malformed identifier, and a valid identifier that does not exist. Check both the HTTP status and the response body; errors return `{ message }`. The request-body examples in `task-api/requests` are ready to use in an API client.
+
+On macOS, open a second terminal in `task-api` and use these equivalent `curl` requests. After the create request, copy the returned `id` and replace `YOUR_TASK_ID` in the last two commands.
+
+```bash
+curl -i http://localhost:3000/api/health
+curl -i -X POST http://localhost:3000/api/tasks -H 'Content-Type: application/json' --data-binary @requests/create-task.json
+curl -i http://localhost:3000/api/tasks
+curl -i -X PATCH http://localhost:3000/api/tasks/YOUR_TASK_ID -H 'Content-Type: application/json' --data-binary @requests/update-task.json
+curl -i -X DELETE http://localhost:3000/api/tasks/YOUR_TASK_ID
+```
 
 ## Code map
 
@@ -46,7 +59,7 @@ Creation returns a task with `id`; the list returns `{ items, page, limit }`; pa
 | `middleware` | Consistent missing-route/error responses. |
 | `examples`, `test`, `requests` | Supporting demonstrations, executable checks, and sample request bodies. |
 
-Run `npm test` from `task-api` for the supplied tests. They do not require a live database. Then test actual persistence: create a task, restart the API, and confirm it still exists before deleting it. Automated helper tests alone do not prove database connectivity.
+After the request exercise, stop the API with Ctrl+C in its terminal. Run `npm test` from `task-api` for the supplied tests, which run without a live database. To verify actual persistence, restart the API, create another task, stop and restart the API, and confirm the task is still in the list before deleting it. Stop the API when finished.
 
 ## Continue to Module 4
 

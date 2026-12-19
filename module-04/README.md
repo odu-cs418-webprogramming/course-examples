@@ -2,46 +2,69 @@
 
 Connect a React UI to an Express API, restore a session, protect state-changing requests with a CSRF token, and restrict task access to the authenticated owner.
 
-Use this complete example to trace the module concepts, run the exercises, and adapt the relevant features to your project. Read [course progression](../docs/COURSE_PROGRESSION.md) when building on earlier work. Use Node.js 24.x for these examples.
+Use this complete example to trace the module concepts, run the exercises, and adapt the relevant features to your project. Read [course progression](../docs/COURSE_PROGRESSION.md) when building on earlier work.
 
 ## Normal app setup
 
-First complete [Mailgun verification and sign-in setup](task-app/AUTH_SETUP.md). Set `APP_ORIGIN`, `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION` in this module's server `.env`. Keep the database and session settings. Reinstall server dependencies from the updated lockfile.
+Complete the [Getting Started guide](../GETTING_STARTED.md) if this is your first time running a course example. The normal app needs MongoDB for persistent accounts and tasks and Mailgun for email verification and sign-in codes.
 
-From the repository root:
+### 1. Install the dependencies
 
-```powershell
+Open the VS Code terminal at the repository root. Run the following commands on Windows or macOS:
+
+```bash
 cd module-04/task-app
 npm ci --prefix server --include=dev
 npm ci --prefix client --include=dev
-if (!(Test-Path server/.env)) { Copy-Item server/.env.example server/.env }
 ```
 
-Copy the template only on first setup. Edit `server/.env`: set `MONGODB_URI` to your own practice database and replace `SESSION_SECRET` with the output of:
+### 2. Configure the server
 
-```powershell
+Open an integrated terminal in the `server` folder. Follow the [environment file instructions](../GETTING_STARTED.md#6-understand-environment-files) to copy `.env.example` to `.env` if needed. Then run `cd ..` to return to `task-app`.
+
+Open `server/.env` in VS Code and configure the following settings:
+
+- Set `MONGODB_URI` to your practice database, using `cs418_module4` as the database name. Follow the [database setup guide](../docs/DATABASE_SETUP.md) for Atlas or local MongoDB.
+- On first setup, generate `SESSION_SECRET` with the command below and paste its output as the setting’s value. Keep your existing valid secret on later runs.
+- Keep `PORT=3000`, `NODE_ENV=development` and `APP_ORIGIN=http://localhost:5173`.
+- Follow the [Mailgun setup guide](task-app/AUTH_SETUP.md) to authorize two test inboxes you control and fill in `MAILGUN_DOMAIN`, `MAILGUN_API_KEY`, and `MAILGUN_REGION`.
+
+```bash
 node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
-Keep `NODE_ENV=development` for local work. The example database is `cs418_module4`. [Database setup](../docs/DATABASE_SETUP.md) covers local MongoDB and Atlas. Accounts/data from other module databases are not copied automatically.
+Save `server/.env`. Register your practice account in this module because each module uses a separate database.
 
-Terminal 1, starting in `task-app`:
+### 3. Start the backend and frontend
 
-```powershell
-cd server
-npm start
+Open two integrated terminals in `module-04/task-app` (see [how to open two terminals](../GETTING_STARTED.md#use-two-terminals-for-a-frontend-and-backend)).
+
+In Terminal 1, run:
+
+```bash
+npm start --prefix server
 ```
 
-Terminal 2, also starting in `task-app`:
+Look for `Task API listening at http://localhost:3000` in the terminal. Keep the backend running. You can check it by opening [http://localhost:3000/api/auth/pending](http://localhost:3000/api/auth/pending) in Chrome. You should see a JSON response with `"otpRequired":false` before signing in.
 
-```powershell
-cd client
-npm run dev
+In Terminal 2, run:
+
+```bash
+npm run dev --prefix client
 ```
 
-Open `http://localhost:5173`. Register with an email inbox you can open and a practice passphrase of 15–128 characters. Click the verification link, then enter your email/password and the emailed OTP to sign in. Registration does not sign you in automatically. Add, toggle, and delete a task; reload to verify persistence. Sign in as another account in a separate browser profile and verify it cannot access the first account's tasks.
+Vite should print `http://localhost:5173/`. If it selects another port, stop the earlier running module and restart this client. Keep both terminals running while you use the app. The client forwards `/api` requests to Express on port 3000.
 
-The Vite proxy forwards relative `/api` calls to Express on port 3000. Run only one module's servers at a time and use `localhost` consistently.
+### 4. Check that the app works
+
+1. Open [http://localhost:5173](http://localhost:5173). The Task App sign-in page should appear.
+2. Select **Need an account?**. Enter one of your authorized Mailgun inboxes and a practice passphrase of 15–128 characters. Select **Register and send verification link**.
+3. Open the email verification link on the same computer where the servers are running. Look for the confirmation message that your email is verified.
+4. Enter the verified email and password, select **Send login code**, then copy the six-digit one-time code from your email. Select **Verify code and sign in**. If email is delayed or a link expires, follow the [authentication troubleshooting steps](../docs/AUTHENTICATION.md#4-register-and-verify-your-email).
+5. Enter a task title such as `Review Module 4`, select **Add task**, then select **Toggle status**. Reload the page to confirm that the task and its updated status are still there. Delete it, confirm if the app asks, and reload again to confirm that it stays deleted. Add a new practice task called `Private task for account 1` and leave it saved.
+6. In a [separate browser window](../GETTING_STARTED.md#test-with-two-browser-accounts), register and sign in with your second authorized test inbox. Confirm the second account cannot see `Private task for account 1`. Return to the first profile and delete the practice task when finished.
+
+When you finish, press Ctrl+C in both the backend and frontend terminals.
 
 ## Code to study
 

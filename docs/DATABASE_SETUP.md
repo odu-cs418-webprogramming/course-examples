@@ -27,7 +27,14 @@ That URI expects a local service; it will not connect to your Atlas account. If 
 
 ## Atlas
 
-Use your cluster's **Connect → Drivers** connection string. Ensure your current IP is permitted in the cluster's network access list and use a **database user**, which is distinct from your Atlas website login. See MongoDB's [application connection guide](https://www.mongodb.com/docs/atlas/driver-connection/).
+For this course, the Atlas Free cluster is an option for running MongoDB while your app runs on your computer.
+
+1. Sign in to [MongoDB Atlas](https://cloud.mongodb.com/) and create a project and a Free (M0) cluster if you have not already created one. Follow the [Free cluster setup guide](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/) and its Atlas UI instructions.
+2. Create a database user with its own username and password. This account is used by your Node application to connect to the database.
+3. Add your current computer's public IP address to Atlas's project IP access list. When you switch networks or your public IP changes, update this list. See [Atlas network access instructions](https://www.mongodb.com/docs/atlas/security/ip-access-list/).
+4. For your cluster, select **Connect**, then **Drivers** and the Node.js option. Copy its connection string, replace the password placeholder and use your current module's database name from the table above. See MongoDB's [application connection guide](https://www.mongodb.com/docs/atlas/driver-connection/).
+
+You can use one Atlas cluster with the separate database names listed above for your module examples. The first successful database write creates the relevant database and collection if needed.
 
 Copy `.env.example` to `.env` in the directory listed above. Replace only its `MONGODB_URI` with your actual driver URI, including the chosen practice database name. This placeholder illustrates its shape, not a working credential:
 
@@ -61,4 +68,4 @@ For Modules 5–8, `npm start` expects the hosting environment to supply variabl
 
 Check the working directory, Node version, `.env` filename (not `.env.txt`), and required settings first. For local MongoDB, check the service is running on the URI's port. For Atlas, check cluster availability, database-user permissions/credentials, network access, and DNS/network connectivity. A successful VS Code connection is useful evidence, but the app must use the same valid settings itself.
 
-Do not print the connection string while debugging. Once startup succeeds, open `/api/health` on port 3000 and then complete the module's create/read/update/reload/delete exercise. A health response alone does not prove persistence, permissions, or every database operation works.
+Do not print the connection string while debugging. Once startup succeeds, follow the module README's local API check. Modules 3 and 5–8 provide `/api/health` on port 3000. Module 4 provides `/api/auth/pending` for checking the login state. Then complete the module's create/read/update/reload/delete exercise to verify actual persistence.

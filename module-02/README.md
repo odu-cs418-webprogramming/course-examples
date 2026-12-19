@@ -4,15 +4,19 @@ Use the **Campus Events** application to practice the React concepts from Module
 
 ## Run it
 
-From the repository root, using Node.js 24.x:
+Complete the [Getting Started guide](../GETTING_STARTED.md) if you have not installed the tools or downloaded the course examples yet.
 
-```powershell
+Open the VS Code terminal at the repository root. Run these commands in order on Windows or macOS. Wait for `npm ci` to finish installing dependencies before starting Vite.
+
+```bash
 cd module-02/react-events
 npm ci --include=dev
 npm run dev
 ```
 
-Open the localhost URL printed by Vite (normally `http://localhost:5173`). Keep the terminal running; Ctrl+C stops it. Run `npm run check` from the same folder to execute six helper tests and build the client. `npm run preview` serves a completed build locally; run `npm run build` first.
+Vite prints a `Local` URL, normally `http://localhost:5173/`. Open that address in your browser. The Campus Events page should display three sample events. Keep the terminal running while you explore it. Press Ctrl+C when finished.
+
+After stopping the development server, run `npm run check` from the same `react-events` folder to execute six helper tests and build the client. To view a production build later, run `npm run build`, then `npm run preview`, and open the URL printed by Vite.
 
 ## What to try
 
